@@ -1310,6 +1310,145 @@
       .track-row { grid-template-columns: 78px 1fr; }
       .wii-btn span.hide-sm { display: none; }
     }
+  
+    /* Downloads / Premiere Hub Section */
+    .ph-download-card {
+      position: relative;
+      background: linear-gradient(145deg, rgba(25, 25, 34, 0.96), rgba(16, 16, 22, 0.98));
+      border: 1px solid rgba(255, 203, 5, 0.28);
+      border-radius: 22px;
+      padding: 28px;
+      box-shadow: 0 22px 60px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      overflow: hidden;
+    }
+    .ph-download-card::before {
+      content: '';
+      position: absolute;
+      top: -90px;
+      right: -90px;
+      width: 260px;
+      height: 260px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 203, 5, 0.14), transparent 70%);
+      pointer-events: none;
+    }
+    .ph-dl-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    .ph-dl-brand {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .ph-dl-logo {
+      width: 64px;
+      height: 64px;
+      border-radius: 16px;
+      box-shadow: 0 10px 26px rgba(255, 203, 5, 0.22);
+      flex-shrink: 0;
+    }
+    .ph-dl-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(1.35rem, 2.6vw, 1.8rem);
+      font-weight: 700;
+      line-height: 1.15;
+    }
+    .ph-dl-title span { color: var(--yellow); }
+    .ph-dl-sub {
+      color: var(--text-soft);
+      font-size: 0.94rem;
+      margin-top: 3px;
+    }
+    .ph-live-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 13px;
+      border-radius: 999px;
+      background: rgba(255, 203, 5, 0.12);
+      border: 1px solid rgba(255, 203, 5, 0.35);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--yellow);
+    }
+    .ph-live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #4ade80;
+      box-shadow: 0 0 10px #4ade80;
+    }
+    .ph-features {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0 0 20px;
+    }
+    .ph-feat-pill {
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid var(--paper-line);
+      font-size: 0.82rem;
+      color: #e4e4e7;
+    }
+    .ph-dl-notes {
+      background: rgba(11, 11, 15, 0.65);
+      border: 1px solid var(--paper-line);
+      border-radius: 12px;
+      padding: 12px 15px;
+      font-size: 0.88rem;
+      color: var(--text-soft);
+      margin-bottom: 20px;
+    }
+    .ph-dl-notes strong { color: var(--text); }
+    .ph-dl-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+    .ph-dl-steps {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      padding-top: 18px;
+      border-top: 1px solid var(--paper-line);
+    }
+    .ph-step {
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid var(--paper-line);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 0.84rem;
+      color: var(--text-soft);
+    }
+    .ph-step b {
+      display: block;
+      color: var(--text);
+      margin-bottom: 3px;
+      font-family: 'Space Grotesk', sans-serif;
+    }
+    .ph-step code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      color: var(--yellow);
+      background: rgba(255, 203, 5, 0.08);
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+    @media (max-width: 720px) {
+      .ph-download-card { padding: 20px; }
+      .ph-dl-steps { grid-template-columns: 1fr; }
+    }
+
   </style>
 </head>
 <body>
@@ -1328,6 +1467,7 @@
       <nav class="nav-links" aria-label="Navegação principal">
         <a href="#trabalhos">Trabalhos</a>
         <a href="#bastidores">Bastidores</a>
+        <a href="#downloads">Downloads</a>
         <a href="#canais">Canais</a>
         <a href="#sobre">Sobre</a>
         <a href="#contato">Contato</a>
@@ -1338,6 +1478,7 @@
     <div class="mobile-drawer" id="mobileDrawer">
       <a href="#trabalhos">Trabalhos</a>
       <a href="#bastidores">Bastidores</a>
+        <a href="#downloads">Downloads</a>
       <a href="#canais">Canais</a>
       <a href="#sobre">Sobre &amp; Clube Abacaxi</a>
       <a href="#contato">Contato</a>
@@ -1470,6 +1611,70 @@
     <div class="torn-divider"></div>
 
     <!-- CANAIS -->
+    
+    <!-- DOWNLOADS · PREMIERE HUB -->
+    <section id="downloads" class="paper-reveal">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">FERRAMENTA GRATUITA · ADOBE PREMIERE PRO</span>
+          <h2>Downloads</h2>
+        </div>
+        <p class="section-desc">Meu plugin próprio para acelerar a edição no Premiere Pro — 100% gratuito, offline e com atualização automática em tempo real.</p>
+      </div>
+
+      <div class="ph-download-card">
+        <div class="ph-dl-top">
+          <div class="ph-dl-brand">
+            <img src="data:image/png;base64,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" alt="Logo Premiere Hub" class="ph-dl-logo" />
+            <div>
+              <div class="ph-dl-title">Premiere <span>Hub</span></div>
+              <div class="ph-dl-sub">Extensão CEP para Adobe Premiere Pro (Windows · 2018 a 2025+)</div>
+            </div>
+          </div>
+          <div class="ph-live-badge" id="phLiveBadge">
+            <span class="ph-live-dot"></span>
+            <span id="phVersionLabel">v0.9.0 · Grátis</span>
+          </div>
+        </div>
+
+        <div class="ph-features">
+          <span class="ph-feat-pill">✨ Legendas Animadas IA (Whisper Offline)</span>
+          <span class="ph-feat-pill">✂️ Auto-Cut Inteligente na Timeline</span>
+          <span class="ph-feat-pill">📁 Packs com Busca + Arrastar Direto</span>
+          <span class="ph-feat-pill">🖼️ Colar Prints do Ctrl+C (Histórico 24h)</span>
+          <span class="ph-feat-pill">⚡ Auto-Update em Tempo Real</span>
+        </div>
+
+        <div class="ph-dl-notes" id="phReleaseNotes">
+          <strong>Novidades da v0.9.0:</strong> Auto-update híbrido em tempo real (Cloudflare Workers WebSocket + fallback GitHub Pages), tela dedicada de atualização com verificação SHA-256 e Termos de Uso na primeira abertura.
+        </div>
+
+        <div class="ph-dl-actions">
+          <a id="phDownloadBtn" class="btn btn-yellow" href="https://github.com/gabrieltulioBR/premiere-hub/releases/download/v0.9.0/premiere-hub-v0.9.0.zip" download>
+            ⬇ Baixar Premiere Hub v0.9.0 (.zip)
+          </a>
+          <a id="phReleasesLink" class="btn" href="https://github.com/gabrieltulioBR/premiere-hub/releases" target="_blank" rel="noopener">
+            Ver todas as versões no GitHub ↗
+          </a>
+        </div>
+
+        <div class="ph-dl-steps">
+          <div class="ph-step">
+            <b>1. Extraia o .zip</b>
+            Descompacte o arquivo baixado em qualquer pasta do seu Windows.
+          </div>
+          <div class="ph-step">
+            <b>2. Instale em 1 clique</b>
+            Dê 2 cliques em <code>instalar-tudo.bat</code> para configurar tudo automaticamente.
+          </div>
+          <div class="ph-step">
+            <b>3. Abra no Premiere</b>
+            Vá em <code>Janela → Extensões → Premiere Hub</code> e comece a editar.
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section id="canais" class="paper-reveal">
       <div class="section-head">
         <span class="section-kicker">03 · Canais</span>
@@ -2406,6 +2611,55 @@
     /* Init */
     renderVideos();
     updateEggUI();
+  
+    // ---- PREMIERE HUB DYNAMIC RELEASE FETCHER (Cloudflare Worker -> GitHub Pages -> GitHub Releases) ----
+    (function loadPremiereHubLatest() {
+      const btn = document.getElementById('phDownloadBtn');
+      const verLabel = document.getElementById('phVersionLabel');
+      const notesEl = document.getElementById('phReleaseNotes');
+      if (!btn || !verLabel) return;
+
+      const endpoints = [
+        'https://premiere-hub-updates.gabrieltuliobr.workers.dev/latest.json',
+        'https://gabrieltuliobr.github.io/premiere-hub/latest.json',
+        'https://api.github.com/repos/gabrieltulioBR/premiere-hub/releases/latest'
+      ];
+
+      function applyRelease(ver, zipUrl, notes) {
+        if (!ver || !zipUrl) return;
+        const cleanVer = String(ver).replace(/^v/i, '');
+        verLabel.textContent = 'v' + cleanVer + ' · Grátis';
+        btn.href = zipUrl;
+        btn.textContent = '⬇ Baixar Premiere Hub v' + cleanVer + ' (.zip)';
+        if (notes && notesEl) {
+          notesEl.innerHTML = '<strong>Novidades da v' + cleanVer + ':</strong> ' +
+            String(notes).replace(/</g, '&lt;').replace(/>/g, '&gt;').slice(0, 260);
+        }
+      }
+
+      async function tryFetch() {
+        for (const url of endpoints) {
+          try {
+            const res = await fetch(url, { cache: 'no-store' });
+            if (!res.ok) continue;
+            const data = await res.json();
+            if (data && data.version && data.zipUrl) {
+              applyRelease(data.version, data.zipUrl, data.notes);
+              return;
+            }
+            if (data && data.tag_name && Array.isArray(data.assets)) {
+              const z = data.assets.find(a => /\.zip$/i.test(a.name || ''));
+              if (z && z.browser_download_url) {
+                applyRelease(data.tag_name, z.browser_download_url, data.body || data.name);
+                return;
+              }
+            }
+          } catch (e) {}
+        }
+      }
+      tryFetch();
+    })();
+
   </script>
 </body>
 </html>
