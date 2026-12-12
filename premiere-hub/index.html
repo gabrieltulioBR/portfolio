@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gabriel Túlio — Premiere Hub</title>
+  <meta name="description" content="Premiere Hub: suíte gratuita e open source de ferramentas com IA offline para Adobe Premiere Pro, criada por Gabriel Túlio." />
+  <meta property="og:title" content="Gabriel Túlio — Premiere Hub" />
+  <meta property="og:description" content="De horas a minutos no Adobe Premiere Pro. Auto-Cut, Auto-Zoom, Legendas IA, Nivelador Hub, Packs e Hub Ease Studio — 100% gratuito e open source." />
+  <meta property="og:image" content="./media/premiere-hub-poster.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #07090f;
+      --bg-elevated: rgba(17, 21, 32, 0.72);
+      --glass: rgba(255, 255, 255, 0.045);
+      --glass-hover: rgba(255, 255, 255, 0.08);
+      --border: rgba(255, 255, 255, 0.10);
+      --border-gold: rgba(245, 196, 48, 0.38);
+      --text: #f5f7fb;
+      --muted: #9aa4b8;
+      --gold: #f5c430;
+      --gold-strong: #ffcf40;
+      --blue: #60a5fa;
+      --green: #34d399;
+      --radius-lg: 24px;
+      --radius-md: 16px;
+      --radius-pill: 999px;
+      --shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background:
+        radial-gradient(900px 520px at 14% 6%, rgba(96, 165, 250, 0.16), transparent 60%),
+        radial-gradient(760px 520px at 86% 12%, rgba(245, 196, 48, 0.12), transparent 62%),
+        radial-gradient(880px 600px at 50% 95%, rgba(99, 102, 241, 0.10), transparent 65%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    /* Top Glass Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(20px) saturate(150%);
+      -webkit-backdrop-filter: blur(20px) saturate(150%);
+      background: rgba(7, 9, 15, 0.72);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 14px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .ph-badge {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(145deg, rgba(245, 196, 48, 0.22), rgba(20, 24, 34, 0.92));
+      border: 1px solid var(--border-gold);
+      display: grid;
+      place-items: center;
+      color: var(--gold);
+      font-weight: 800;
+      font-size: 14px;
+      box-shadow: 0 8px 24px rgba(245, 196, 48, 0.16);
+    }
+    .brand-sub {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 500;
+      display: block;
+      line-height: 1.1;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .nav-btn {
+      padding: 8px 14px;
+      border-radius: var(--radius-pill);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      border: 1px solid transparent;
+      transition: all 0.2s ease;
+    }
+    .nav-btn:hover {
+      color: var(--text);
+      background: var(--glass);
+      border-color: var(--border);
+    }
+    .nav-btn-primary {
+      background: linear-gradient(135deg, var(--gold), #e8a912);
+      color: #111318;
+      border-color: transparent;
+      box-shadow: 0 8px 24px rgba(245, 196, 48, 0.28);
+    }
+    .nav-btn-primary:hover {
+      background: linear-gradient(135deg, var(--gold-strong), #f5b820);
+      color: #090b10;
+      transform: translateY(-1px);
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 22px;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 64px 0 36px;
+      text-align: center;
+    }
+    .pill-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      background: var(--glass);
+      border: 1px solid var(--border);
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-bottom: 22px;
+      backdrop-filter: blur(12px);
+    }
+    .pill-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 12px rgba(52, 211, 153, 0.8);
+    }
+    .hero h1 {
+      font-size: clamp(2.1rem, 4.8vw, 3.6rem);
+      line-height: 1.08;
+      letter-spacing: -0.035em;
+      font-weight: 800;
+      margin-bottom: 18px;
+    }
+    .hero h1 .accent {
+      background: linear-gradient(90deg, var(--gold), #ffe58f, var(--blue));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero p {
+      max-width: 680px;
+      margin: 0 auto 28px;
+      color: var(--muted);
+      font-size: clamp(1rem, 1.8vw, 1.12rem);
+    }
+
+    .cta-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 24px;
+      border-radius: var(--radius-pill);
+      font-weight: 700;
+      font-size: 14.5px;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold), #e5a50d);
+      color: #0e1015;
+      border-color: transparent;
+      box-shadow: 0 14px 36px rgba(245, 196, 48, 0.28);
+    }
+    .btn-gold:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 18px 42px rgba(245, 196, 48, 0.36);
+    }
+    .btn-glass {
+      background: var(--glass);
+      color: var(--text);
+      backdrop-filter: blur(12px);
+    }
+    .btn-glass:hover {
+      background: var(--glass-hover);
+      transform: translateY(-2px);
+    }
+    .meta-line {
+      font-size: 12.5px;
+      color: var(--muted);
+      font-family: "JetBrains Mono", monospace;
+    }
+
+    /* Video Showcase */
+    .video-shell {
+      margin: 34px auto 0;
+      max-width: 960px;
+      border-radius: var(--radius-lg);
+      padding: 12px;
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.11), rgba(255, 255, 255, 0.02));
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(24px);
+    }
+    .video-frame {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #05070c;
+      aspect-ratio: 16 / 9;
+    }
+    .video-frame video {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+    }
+    .video-caption {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 12px 8px 4px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* Sections */
+    section {
+      padding: 58px 0;
+    }
+    .section-head {
+      margin-bottom: 28px;
+    }
+    .section-kicker {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+    .section-head h2 {
+      font-size: clamp(1.55rem, 3vw, 2.2rem);
+      letter-spacing: -0.025em;
+      margin-bottom: 8px;
+    }
+    .section-head p {
+      color: var(--muted);
+      max-width: 680px;
+    }
+
+    /* Glass Cards Grid */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 22px;
+      backdrop-filter: blur(16px);
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+    .card:hover {
+      border-color: var(--border-gold);
+      transform: translateY(-2px);
+    }
+    .card-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--gold);
+      background: rgba(245, 196, 48, 0.10);
+      border: 1px solid rgba(245, 196, 48, 0.25);
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+      margin-bottom: 12px;
+    }
+    .card h3 {
+      font-size: 1.08rem;
+      margin-bottom: 8px;
+      letter-spacing: -0.015em;
+    }
+    .card p {
+      font-size: 0.93rem;
+      color: var(--muted);
+    }
+
+    /* Download Box */
+    .download-panel {
+      background: linear-gradient(145deg, rgba(245, 196, 48, 0.09), rgba(17, 21, 32, 0.88));
+      border: 1px solid var(--border-gold);
+      border-radius: var(--radius-lg);
+      padding: 30px;
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 28px;
+      align-items: center;
+      box-shadow: var(--shadow);
+    }
+    @media (max-width: 820px) {
+      .download-panel { grid-template-columns: 1fr; }
+    }
+    .release-notes {
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: rgba(0, 0, 0, 0.28);
+      border: 1px solid var(--border);
+      font-size: 13.5px;
+      color: #d6deed;
+    }
+    .code-copy {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: rgba(5, 7, 12, 0.8);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 14px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 12.5px;
+      color: #e6edf9;
+      margin-top: 10px;
+      overflow-x: auto;
+    }
+    .copy-btn {
+      flex-shrink: 0;
+      padding: 6px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--glass);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .copy-btn:hover { background: var(--glass-hover); }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      margin-top: 22px;
+    }
+    .step-num {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: rgba(245, 196, 48, 0.14);
+      border: 1px solid var(--border-gold);
+      color: var(--gold);
+      font-weight: 800;
+      font-size: 14px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 12px;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 36px 0 48px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+    .disclaimer {
+      max-width: 680px;
+      font-size: 12.2px;
+      color: #7d879c;
+      margin-top: 8px;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="./">
+        <span class="ph-badge">PH</span>
+        <span>
+          Premiere Hub
+          <span class="brand-sub">por Gabriel Túlio</span>
+        </span>
+      </a>
+      <nav class="nav-links">
+        <a class="nav-btn" href="../">← Voltar ao Portfólio</a>
+        <a class="nav-btn" href="#ferramentas">Ferramentas</a>
+        <a class="nav-btn" href="#instalacao">Instalação</a>
+        <a class="nav-btn" href="#opensource">Open Source</a>
+        <a class="nav-btn nav-btn-primary" href="#download">Baixar Grátis</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="pill-row">
+        <span class="pill-dot"></span>
+        <span>Open Source · 100% Gratuito · Processamento Local</span>
+        <strong id="hero-version" style="color: var(--gold);">Carregando versão...</strong>
+      </div>
+      <h1>
+        Transforme horas de edição em minutos no <span class="accent">Premiere Pro</span>.
+      </h1>
+      <p>
+        Uma central inteligente de ferramentas com IA offline, Engine local e atualizações em tempo real — criada por <strong>Gabriel Túlio</strong> para editores que querem velocidade profissional sem assinaturas.
+      </p>
+      <div class="cta-row">
+        <a id="hero-download-btn" class="btn btn-gold" href="https://github.com/gabrieltulioBR/premiere-hub/releases/latest" target="_blank" rel="noopener">
+          ⬇ Baixar Premiere Hub
+        </a>
+        <a class="btn btn-glass" href="https://github.com/gabrieltulioBR/premiere-hub" target="_blank" rel="noopener">
+          Ver Código no GitHub
+        </a>
+      </div>
+      <div class="meta-line" id="hero-meta">Windows 10/11 · Adobe Premiere Pro 2024/2025+ · Engine Local</div>
+
+      <div class="video-shell">
+        <div class="video-frame">
+          <video controls preload="metadata" playsinline poster="./media/premiere-hub-poster.jpg">
+            <source src="./media/premiere-hub-lancamento.mp4" type="video/mp4" />
+            <source src="./media/premiere-hub-teaser.mp4" type="video/mp4" />
+            Seu navegador não suporta reprodução de vídeo HTML5.
+          </video>
+        </div>
+        <div class="video-caption">
+          <span>Apresentação oficial narrada — conheça todas as ferramentas rodando direto no Adobe Premiere Pro.</span>
+          <a href="#download" style="color: var(--gold); font-weight: 600;">Ir para o download ↓</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="ferramentas">
+      <div class="section-head">
+        <span class="section-kicker">Suíte Completa</span>
+        <h2>Tudo em uma única interface Liquid Glass</h2>
+        <p>Sem sair da sua timeline: ferramentas construídas em cima de FFmpeg, Whisper.cpp e ExtendScript para acelerar cada etapa da edição.</p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <span class="card-tag">Edição IA</span>
+          <h3>Auto-Cut Inteligente</h3>
+          <p>Detecta e remove silêncios com alinhamento à grade de frames, prévia em waveform real, edição de intervalos e aplicação segura em cópia da sequência.</p>
+        </article>
+        <article class="card">
+          <span class="card-tag">Edição IA</span>
+          <h3>Auto-Zoom Cinematográfico</h3>
+          <p>Gera planos de zoom automático (Suave, Punch-In, Progressivo ou Cinematográfico) com ponto de ancoragem, curvas Bézier e suporte à Camada de Ajuste.</p>
+        </article>
+        <article class="card">
+          <span class="card-tag">Edição IA</span>
+          <h3>Legendas IA Offline</h3>
+          <p>Transcreve em português com Whisper.cpp offline, permite editar texto/tempos sem retranscrever e gera legendas nativas editáveis ou overlays animados.</p>
+        </article>
+        <article class="card">
+          <span class="card-tag">Áudio & Curvas</span>
+          <h3>Nivelador Hub (Voz Pro)</h3>
+          <p>Pipeline FFmpeg em 4 passadas inspirado no The Levelator e Jive Vocals — nivela voz em -16/-14 LUFS com limiter em -1 dBTP e leitura real antes/depois.</p>
+        </article>
+        <article class="card">
+          <span class="card-tag">Áudio & Curvas</span>
+          <h3>Hub Ease Studio</h3>
+          <p>Editor visual de curvas Bézier com presets prontos (Snappy, Elastic, Overshoot, Antecipação) e aplicação alinhada ao FPS direto nos keyframes.</p>
+        </article>
+        <article class="card">
+          <span class="card-tag">Mídia & Fluxo</span>
+          <h3>Packs, Paste Hub, Web MP4 & Capítulos</h3>
+          <p>Organize bibliotecas de SFX/overlays com busca instantânea, cole imagens direto da área de transferência, baixe mídias com yt-dlp e crie capítulos YouTube.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="download">
+      <div class="section-head">
+        <span class="section-kicker">Download Oficial</span>
+        <h2>Baixe a versão mais recente</h2>
+        <p>O botão abaixo consulta automaticamente o servidor de atualizações (Cloudflare Worker → GitHub Pages → GitHub Releases) para entregar sempre o pacote oficial mais novo.</p>
+      </div>
+
+      <div class="download-panel">
+        <div>
+          <span class="card-tag" id="dl-badge">Versão oficial</span>
+          <h3 style="font-size: 1.5rem; margin-bottom: 8px;" id="dl-title">Premiere Hub</h3>
+          <p style="color: var(--muted); font-size: 0.95rem;" id="dl-subtitle">
+            Pacote completo da extensão CEP + Engine local + instalador automatizado para Windows.
+          </p>
+          <div class="release-notes" id="dl-notes">
+            Buscando notas da versão mais recente...
+          </div>
+          <div style="margin-top: 18px; display: flex; gap: 12px; flex-wrap: wrap;">
+            <a id="dl-primary-btn" class="btn btn-gold" href="https://github.com/gabrieltulioBR/premiere-hub/releases/latest" target="_blank" rel="noopener">
+              ⬇ Baixar ZIP Oficial
+            </a>
+            <a class="btn btn-glass" href="https://github.com/gabrieltulioBR/premiere-hub/releases" target="_blank" rel="noopener">
+              Histórico de Versões
+            </a>
+          </div>
+        </div>
+        <div class="card" style="margin: 0; background: rgba(7, 9, 15, 0.65);">
+          <span class="card-tag">Verificação & Integridade</span>
+          <h3>Transparência total</h3>
+          <p style="margin-bottom: 10px;">
+            Todo pacote publicado acompanha hash criptográfico <strong>SHA-256</strong> e notificações de atualização em tempo real direto no painel.
+          </p>
+          <div style="font-size: 12px; color: var(--muted);">SHA-256 do pacote atual:</div>
+          <div class="code-copy">
+            <span id="dl-sha" style="word-break: break-all;">Consultando...</span>
+            <button class="copy-btn" type="button" onclick="copyText('dl-sha', this)">Copiar</button>
+          </div>
+          <div style="font-size: 12px; color: var(--muted); margin-top: 12px;" id="dl-source">
+            Fonte: verificando...
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="instalacao">
+      <div class="section-head">
+        <span class="section-kicker">Guia Rápido</span>
+        <h2>Como instalar no Adobe Premiere Pro</h2>
+        <p>Em menos de 2 minutos o painel já aparece dentro do Premiere Pro, pronto para uso.</p>
+      </div>
+      <div class="steps">
+        <div class="card">
+          <div class="step-num">1</div>
+          <h3>Baixe e extraia o ZIP</h3>
+          <p>Clique em <strong>Baixar ZIP Oficial</strong> acima e extraia o conteúdo para uma pasta temporária no seu computador.</p>
+        </div>
+        <div class="card">
+          <div class="step-num">2</div>
+          <h3>Coloque na pasta de extensões</h3>
+          <p>Rode o instalador <code>INSTALL.ps1</code> incluso no pacote ou copie a pasta <code>PremiereHub</code> para o diretório CEP do Adobe:</p>
+          <div class="code-copy">
+            <span id="cep-path">%APPDATA%\Adobe\CEP\extensions\PremiereHub</span>
+            <button class="copy-btn" type="button" onclick="copyText('cep-path', this)">Copiar</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="step-num">3</div>
+          <h3>Abra no Premiere Pro</h3>
+          <p>Reinicie o Premiere Pro e acesse <strong>Janela → Extensões → Premiere Hub</strong>. A Engine local inicia automaticamente quando necessária.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="opensource">
+      <div class="section-head">
+        <span class="section-kicker">Propósito, Comunidade & Direitos</span>
+        <h2>Projeto Open Source feito para evoluir junto com a comunidade</h2>
+        <p>Entenda por que o Premiere Hub existe, como as atualizações funcionam e como você pode contribuir com o código.</p>
+      </div>
+      <div class="grid-2">
+        <article class="card">
+          <span class="card-tag">Por que foi criado</span>
+          <h3>Produtividade real sem mensalidades</h3>
+          <p>
+            O Premiere Hub nasceu da rotina prática de edição de vídeos para YouTube, Shorts e clientes: cortar silêncios, aplicar zooms dinâmicos, legendar e nivelar voz consumia horas repetitivas. A proposta é reunir tudo em um painel local, rápido e gratuito que roda no próprio computador do editor, sem depender de nuvem paga.
+          </p>
+        </article>
+        <article class="card">
+          <span class="card-tag">Open Source no GitHub</span>
+          <h3>Ajude a melhorar o código</h3>
+          <p>
+            Todo o código-fonte é aberto em <strong>github.com/gabrieltulioBR/premiere-hub</strong>. Desenvolvedores e editores podem reportar bugs em <em>Issues</em>, sugerir novas ferramentas, revisar a segurança da Engine local ou enviar <em>Pull Requests</em> para evoluir a suíte.
+          </p>
+        </article>
+        <article class="card">
+          <span class="card-tag">Atualizações</span>
+          <h3>Aviso de novas versões em tempo real</h3>
+          <p>
+            O painel se conecta a um Cloudflare Worker leve para avisar quando uma nova versão sai no GitHub Releases, trazendo changelog detalhado e validação de integridade do pacote antes de atualizar.
+          </p>
+        </article>
+        <article class="card">
+          <span class="card-tag">Direitos & Créditos</span>
+          <h3>Uso livre e atribuição</h3>
+          <p>
+            Desenvolvido por <strong>Gabriel Túlio</strong>. Projeto independente e gratuito para uso pessoal e comercial na edição de vídeos, construído sobre ferramentas abertas como FFmpeg, Whisper.cpp e yt-dlp. Não possui afiliação oficial com a Adobe Inc.
+          </p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>
+        <strong>Gabriel Túlio — Premiere Hub</strong>
+        <p class="disclaimer">
+          Adobe® e Adobe Premiere Pro® são marcas registradas da Adobe Inc. O Premiere Hub é um projeto independente de código aberto criado por Gabriel Túlio.
+        </p>
+      </div>
+      <div style="display: flex; gap: 14px; flex-wrap: wrap;">
+        <a href="../" style="color: var(--text); font-weight: 600;">← Portfólio Principal</a>
+        <a href="https://github.com/gabrieltulioBR/premiere-hub" target="_blank" rel="noopener">GitHub do Projeto</a>
+        <a href="https://github.com/gabrieltulioBR/premiere-hub/issues" target="_blank" rel="noopener">Reportar Bug / Sugerir</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function copyText(elementId, btn) {
+      var el = document.getElementById(elementId);
+      if (!el || !navigator.clipboard) return;
+      navigator.clipboard.writeText(el.textContent.trim()).then(function () {
+        var old = btn.textContent;
+        btn.textContent = "Copiado!";
+        setTimeout(function () { btn.textContent = old; }, 1600);
+      });
+    }
+
+    (async function loadLatestRelease() {
+      var sources = [
+        { name: "Cloudflare Worker", url: "https://premiere-hub-updates.gabrieltuliobr.workers.dev/latest.json", kind: "manifest" },
+        { name: "GitHub Pages", url: "https://gabrieltuliobr.github.io/premiere-hub/latest.json", kind: "manifest" },
+        { name: "GitHub Releases", url: "https://api.github.com/repos/gabrieltulioBR/premiere-hub/releases/latest", kind: "github" }
+      ];
+
+      var release = null;
+      var usedSource = "GitHub Releases";
+
+      for (var i = 0; i < sources.length; i++) {
+        try {
+          var res = await fetch(sources[i].url, { cache: "no-store" });
+          if (!res.ok) continue;
+          var data = await res.json();
+          if (sources[i].kind === "manifest" && data && data.version && data.zipUrl) {
+            release = data;
+            usedSource = sources[i].name;
+            break;
+          }
+          if (sources[i].kind === "github" && data && data.tag_name) {
+            var asset = (data.assets || []).find(function (a) { return /\.zip$/i.test(a.name || ""); });
+            release = {
+              version: String(data.tag_name).replace(/^v/i, ""),
+              zipUrl: asset ? asset.browser_download_url : data.html_url,
+              sha256: "",
+              notes: data.body || "Última versão oficial disponível no GitHub Releases."
+            };
+            usedSource = sources[i].name;
+            break;
+          }
+        } catch (e) {}
+      }
+
+      if (!release) {
+        document.getElementById("hero-version").textContent = "Versão oficial no GitHub";
+        document.getElementById("dl-notes").textContent = "Consulte as notas da versão diretamente na página de Releases do GitHub.";
+        document.getElementById("dl-sha").textContent = "Disponível no SHA256SUMS.txt do Release";
+        document.getElementById("dl-source").textContent = "Fonte: GitHub Releases";
+        return;
+      }
+
+      var verLabel = "v" + String(release.version).replace(/^v/i, "");
+      document.getElementById("hero-version").textContent = verLabel;
+      document.getElementById("dl-badge").textContent = "Versão " + verLabel + " disponível";
+      document.getElementById("dl-title").textContent = "Premiere Hub " + verLabel;
+      document.getElementById("dl-notes").textContent = release.notes || "Melhorias de estabilidade, ferramentas IA offline e desempenho.";
+      document.getElementById("dl-sha").textContent = release.sha256 || "Ver SHA256SUMS.txt no GitHub Releases";
+      document.getElementById("dl-source").textContent = "Fonte verificada: " + usedSource;
+
+      var heroBtn = document.getElementById("hero-download-btn");
+      var dlBtn = document.getElementById("dl-primary-btn");
+      heroBtn.href = release.zipUrl;
+      heroBtn.textContent = "⬇ Baixar Premiere Hub " + verLabel;
+      dlBtn.href = release.zipUrl;
+      dlBtn.textContent = "⬇ Baixar ZIP Oficial (" + verLabel + ")";
+    })();
+  </script>
+</body>
+</html>

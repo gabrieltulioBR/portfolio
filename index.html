@@ -1449,6 +1449,205 @@
       .ph-dl-steps { grid-template-columns: 1fr; }
     }
 
+  
+    /* ---- PREMIERE HUB NAV ACCENT, INLINE SPOTLIGHT & DYNAMIC FLOATING MINI-AD ---- */
+    .nav-ph-link {
+      color: var(--yellow, #facc15) !important;
+      font-weight: 700;
+    }
+    .ph-spotlight-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(260px, 0.85fr);
+      gap: 20px;
+      align-items: center;
+      margin: 18px 0 20px;
+    }
+    @media (max-width: 820px) {
+      .ph-spotlight-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .ph-spotlight-media {
+      position: relative;
+      display: block;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: #090b10;
+      aspect-ratio: 16 / 9;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.38);
+      text-decoration: none;
+    }
+    .ph-spotlight-media video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.4s ease;
+    }
+    .ph-spotlight-media:hover video {
+      transform: scale(1.03);
+    }
+    .ph-spotlight-overlay {
+      position: absolute;
+      inset: auto 0 0 0;
+      padding: 28px 14px 10px;
+      background: linear-gradient(180deg, transparent, rgba(5, 7, 12, 0.88));
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #f8fafc;
+    }
+    .ph-spotlight-ticker {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: opacity 0.28s ease;
+    }
+    .ph-spotlight-cta-pill {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(250, 204, 21, 0.18);
+      border: 1px solid rgba(250, 204, 21, 0.45);
+      color: #fde047;
+      font-size: 11px;
+      white-space: nowrap;
+    }
+
+    /* Floating Dynamic Mini-Ad Pop-up */
+    .ph-mini-ad {
+      position: fixed;
+      right: 20px;
+      bottom: 86px;
+      width: 288px;
+      z-index: 9990;
+      border-radius: 18px;
+      overflow: hidden;
+      background: rgba(14, 17, 26, 0.88);
+      backdrop-filter: blur(18px) saturate(150%);
+      -webkit-backdrop-filter: blur(18px) saturate(150%);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(250, 204, 21, 0.12);
+      transform: translateY(24px) scale(0.96);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+      font-family: inherit;
+    }
+    .ph-mini-ad.show {
+      transform: translateY(0) scale(1);
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .ph-mini-ad.in-section {
+      transform: translateY(20px) scale(0.95);
+      opacity: 0;
+      pointer-events: none;
+    }
+    .ph-mini-ad-close {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      z-index: 3;
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(8, 10, 16, 0.72);
+      color: #e2e8f0;
+      font-size: 13px;
+      line-height: 1;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+    .ph-mini-ad-close:hover {
+      background: rgba(239, 68, 68, 0.85);
+      color: #fff;
+      transform: scale(1.06);
+    }
+    .ph-mini-ad-media {
+      position: relative;
+      display: block;
+      aspect-ratio: 16 / 9;
+      background: #07090f;
+      overflow: hidden;
+    }
+    .ph-mini-ad-media video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .ph-mini-ad-badge {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      z-index: 2;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: rgba(8, 10, 16, 0.76);
+      border: 1px solid rgba(250, 204, 21, 0.35);
+      color: #fef08a;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+    .ph-mini-ad-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #22c55e;
+      box-shadow: 0 0 8px #22c55e;
+    }
+    .ph-mini-ad-body {
+      padding: 12px 14px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .ph-mini-ad-rotator {
+      font-size: 12.5px;
+      color: #cbd5e1;
+      line-height: 1.35;
+      min-height: 34px;
+      transition: opacity 0.28s ease;
+    }
+    .ph-mini-ad-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #facc15, #eab308);
+      color: #090b10;
+      font-size: 12.5px;
+      font-weight: 800;
+      text-decoration: none;
+      transition: transform 0.2s ease, filter 0.2s ease;
+    }
+    .ph-mini-ad-cta:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.06);
+    }
+    @media (max-width: 640px) {
+      .ph-mini-ad {
+        right: 12px;
+        left: 12px;
+        bottom: 76px;
+        width: auto;
+      }
+    }
+
   </style>
 </head>
 <body>
@@ -1467,7 +1666,7 @@
       <nav class="nav-links" aria-label="Navegação principal">
         <a href="#trabalhos">Trabalhos</a>
         <a href="#bastidores">Bastidores</a>
-        <a href="#downloads">Downloads</a>
+        <a href="./premiere-hub/" class="nav-ph-link">Premiere Hub ↗</a>
         <a href="#canais">Canais</a>
         <a href="#sobre">Sobre</a>
         <a href="#contato">Contato</a>
@@ -1478,7 +1677,7 @@
     <div class="mobile-drawer" id="mobileDrawer">
       <a href="#trabalhos">Trabalhos</a>
       <a href="#bastidores">Bastidores</a>
-        <a href="#downloads">Downloads</a>
+        <a href="./premiere-hub/" class="nav-ph-link">Premiere Hub ↗</a>
       <a href="#canais">Canais</a>
       <a href="#sobre">Sobre &amp; Clube Abacaxi</a>
       <a href="#contato">Contato</a>
@@ -1616,10 +1815,10 @@
     <section id="downloads" class="paper-reveal">
       <div class="section-head">
         <div>
-          <span class="eyebrow">FERRAMENTA GRATUITA · ADOBE PREMIERE PRO</span>
-          <h2>Downloads</h2>
+          <span class="eyebrow">PROJETO EM DESTAQUE · ADOBE PREMIERE PRO</span>
+          <h2>Premiere Hub</h2>
         </div>
-        <p class="section-desc">Meu plugin próprio para acelerar a edição no Premiere Pro — 100% gratuito, offline e com atualização automática em tempo real.</p>
+        <p class="section-desc">Meu plugin próprio para acelerar a edição no Premiere Pro — 100% gratuito, open source, offline e com atualização automática.</p>
       </div>
 
       <div class="ph-download-card">
@@ -1633,44 +1832,46 @@
           </div>
           <div class="ph-live-badge" id="phLiveBadge">
             <span class="ph-live-dot"></span>
-            <span id="phVersionLabel">v0.9.0 · Grátis</span>
+            <span id="phVersionLabel">v1.1.5 · Grátis</span>
           </div>
         </div>
 
-        <div class="ph-features">
-          <span class="ph-feat-pill">✨ Legendas Animadas IA (Whisper Offline)</span>
-          <span class="ph-feat-pill">✂️ Auto-Cut Inteligente na Timeline</span>
-          <span class="ph-feat-pill">📁 Packs com Busca + Arrastar Direto</span>
-          <span class="ph-feat-pill">🖼️ Colar Prints do Ctrl+C (Histórico 24h)</span>
-          <span class="ph-feat-pill">⚡ Auto-Update em Tempo Real</span>
-        </div>
+        <div class="ph-spotlight-grid">
+          <div>
+            <div class="ph-features" style="margin-top:0;">
+              <span class="ph-feat-pill">✨ Legendas Animadas IA (Offline)</span>
+              <span class="ph-feat-pill">✂️ Auto-Cut Inteligente</span>
+              <span class="ph-feat-pill">📁 Packs com Busca + Arrastar</span>
+              <span class="ph-feat-pill">🖼️ Colar Prints do Ctrl+C</span>
+              <span class="ph-feat-pill">⚡ Auto-Update em Tempo Real</span>
+            </div>
 
-        <div class="ph-dl-notes" id="phReleaseNotes">
-          <strong>Novidades da v0.9.0:</strong> Auto-update híbrido em tempo real (Cloudflare Workers WebSocket + fallback GitHub Pages), tela dedicada de atualização com verificação SHA-256 e Termos de Uso na primeira abertura.
+            <div class="ph-dl-notes" id="phReleaseNotes" style="margin-top:14px;">
+              <strong>Projeto Open Source:</strong> Conheça a página oficial do Premiere Hub com vídeo demonstrativo completo, guia de instalação, código aberto no GitHub e download sempre atualizado.
+            </div>
+          </div>
+
+          <a href="./premiere-hub/" class="ph-spotlight-media" aria-label="Abrir página oficial do Premiere Hub">
+            <video autoplay muted loop playsinline preload="metadata" poster="./premiere-hub/media/premiere-hub-poster.jpg">
+              <source src="./premiere-hub/media/premiere-hub-teaser.mp4" type="video/mp4" />
+            </video>
+            <div class="ph-spotlight-overlay">
+              <span class="ph-spotlight-ticker" id="phSpotlightTicker">🎬 Veja o vídeo completo e os detalhes</span>
+              <span class="ph-spotlight-cta-pill">Abrir área ↗</span>
+            </div>
+          </a>
         </div>
 
         <div class="ph-dl-actions">
-          <a id="phDownloadBtn" class="btn btn-yellow" href="https://github.com/gabrieltulioBR/premiere-hub/releases/download/v0.9.0/premiere-hub-v0.9.0.zip" download>
-            ⬇ Baixar Premiere Hub v0.9.0 (.zip)
+          <a class="btn btn-yellow" href="./premiere-hub/">
+            🚀 Conhecer o Premiere Hub (Página Oficial) →
           </a>
-          <a id="phReleasesLink" class="btn" href="https://github.com/gabrieltulioBR/premiere-hub/releases" target="_blank" rel="noopener">
-            Ver todas as versões no GitHub ↗
+          <a id="phDownloadBtn" class="btn" href="https://github.com/gabrieltulioBR/premiere-hub/releases/latest" download>
+            ⬇ Baixar Última Versão (.zip)
           </a>
-        </div>
-
-        <div class="ph-dl-steps">
-          <div class="ph-step">
-            <b>1. Extraia o .zip</b>
-            Descompacte o arquivo baixado em qualquer pasta do seu Windows.
-          </div>
-          <div class="ph-step">
-            <b>2. Instale em 1 clique</b>
-            Dê 2 cliques em <code>instalar-tudo.bat</code> para configurar tudo automaticamente.
-          </div>
-          <div class="ph-step">
-            <b>3. Abra no Premiere</b>
-            Vá em <code>Janela → Extensões → Premiere Hub</code> e comece a editar.
-          </div>
+          <a id="phReleasesLink" class="btn" href="https://github.com/gabrieltulioBR/premiere-hub" target="_blank" rel="noopener">
+            GitHub Open Source ↗
+          </a>
         </div>
       </div>
     </section>
@@ -1815,6 +2016,24 @@
       <button type="button" class="secret-block" id="secretBlockBtn" title="Segredo...">?</button>
     </footer>
   </main>
+  <!-- PREMIERE HUB FLOATING DYNAMIC MINI-AD -->
+  <aside class="ph-mini-ad" id="phMiniAd" aria-label="Anúncio Premiere Hub">
+    <button type="button" class="ph-mini-ad-close" id="phMiniAdClose" aria-label="Fechar anúncio">✕</button>
+    <a class="ph-mini-ad-media" href="./premiere-hub/" aria-label="Abrir página do Premiere Hub">
+      <span class="ph-mini-ad-badge">
+        <span class="ph-mini-ad-dot"></span>
+        <span id="phMiniAdVer">Premiere Hub · Grátis</span>
+      </span>
+      <video autoplay muted loop playsinline preload="metadata" poster="./premiere-hub/media/premiere-hub-poster.jpg">
+        <source src="./premiere-hub/media/premiere-hub-teaser.mp4" type="video/mp4" />
+      </video>
+    </a>
+    <div class="ph-mini-ad-body">
+      <div class="ph-mini-ad-rotator" id="phMiniAdRotator">✨ Meu plugin gratuito para Adobe Premiere Pro — Auto-Cut, Legendas IA e Packs.</div>
+      <a class="ph-mini-ad-cta" href="./premiere-hub/">Conhecer e Baixar →</a>
+    </div>
+  </aside>
+
 
   <!-- Corner-Peeking & Walking Minecraft Skin Buddy -->
   <div class="roamer-wrap" id="roamerWrap">
@@ -2612,13 +2831,85 @@
     renderVideos();
     updateEggUI();
   
-    // ---- PREMIERE HUB DYNAMIC RELEASE FETCHER (Cloudflare Worker -> GitHub Pages -> GitHub Releases) ----
-    (function loadPremiereHubLatest() {
+    // ---- PREMIERE HUB LIVE VERSION + DYNAMIC AD & SPOTLIGHT ----
+    (function initPremiereHubExperience() {
       const btn = document.getElementById('phDownloadBtn');
       const verLabel = document.getElementById('phVersionLabel');
       const notesEl = document.getElementById('phReleaseNotes');
-      if (!btn || !verLabel) return;
+      const ad = document.getElementById('phMiniAd');
+      const closeBtn = document.getElementById('phMiniAdClose');
+      const verBadge = document.getElementById('phMiniAdVer');
+      const rotatorEl = document.getElementById('phMiniAdRotator');
+      const tickerEl = document.getElementById('phSpotlightTicker');
+      const phSection = document.getElementById('downloads');
 
+      // 1) Dynamic rotating ad copy (mini-ad + inline spotlight)
+      const adMessages = [
+        '✨ Plugin gratuito para Adobe Premiere Pro — Auto-Cut, Legendas IA e Packs.',
+        '⚡ Atualização automática em tempo real com verificação SHA-256.',
+        '🆓 100% Gratuito e Open Source no GitHub — feito para acelerar sua edição.',
+        '🎬 Veja o vídeo de lançamento completo e baixe a versão mais recente.'
+      ];
+      const tickerMessages = [
+        '🎬 Veja o vídeo completo e os detalhes',
+        '✨ Auto-Cut + Legendas IA 100% Offline',
+        '⚡ Auto-Update automático no Premiere',
+        '🆓 Código aberto no GitHub · Grátis'
+      ];
+      let msgIdx = 0;
+      setInterval(() => {
+        msgIdx = (msgIdx + 1) % adMessages.length;
+        if (rotatorEl) {
+          rotatorEl.style.opacity = '0';
+          setTimeout(() => {
+            rotatorEl.textContent = adMessages[msgIdx];
+            rotatorEl.style.opacity = '1';
+          }, 260);
+        }
+        if (tickerEl) {
+          tickerEl.style.opacity = '0';
+          setTimeout(() => {
+            tickerEl.textContent = tickerMessages[msgIdx % tickerMessages.length];
+            tickerEl.style.opacity = '1';
+          }, 260);
+        }
+      }, 4500);
+
+      // 2) Floating mini-ad show/dismiss + hide smoothly when #downloads is on screen
+      if (ad) {
+        let dismissed = false;
+        try { dismissed = sessionStorage.getItem('ph_mini_ad_closed') === '1'; } catch (_) {}
+
+        if (!dismissed) {
+          setTimeout(() => { ad.classList.add('show'); }, 2200);
+        }
+
+        if (closeBtn) {
+          closeBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            ad.classList.remove('show');
+            dismissed = true;
+            try { sessionStorage.setItem('ph_mini_ad_closed', '1'); } catch (_) {}
+            if (typeof playWiiSound === 'function') playWiiSound('click');
+          });
+        }
+
+        if (phSection && 'IntersectionObserver' in window) {
+          const obs = new IntersectionObserver((entries) => {
+            for (const entry of entries) {
+              if (entry.isIntersecting) {
+                ad.classList.add('in-section');
+              } else {
+                ad.classList.remove('in-section');
+              }
+            }
+          }, { threshold: 0.25 });
+          obs.observe(phSection);
+        }
+      }
+
+      // 3) Live version fetcher (Cloudflare Worker -> GitHub Pages -> GitHub Releases)
       const endpoints = [
         'https://premiere-hub-updates.gabrieltuliobr.workers.dev/latest.json',
         'https://gabrieltuliobr.github.io/premiere-hub/latest.json',
@@ -2626,11 +2917,14 @@
       ];
 
       function applyRelease(ver, zipUrl, notes) {
-        if (!ver || !zipUrl) return;
+        if (!ver) return;
         const cleanVer = String(ver).replace(/^v/i, '');
-        verLabel.textContent = 'v' + cleanVer + ' · Grátis';
-        btn.href = zipUrl;
-        btn.textContent = '⬇ Baixar Premiere Hub v' + cleanVer + ' (.zip)';
+        if (verLabel) verLabel.textContent = 'v' + cleanVer + ' · Grátis';
+        if (verBadge) verBadge.textContent = 'Premiere Hub v' + cleanVer + ' · Grátis';
+        if (btn && zipUrl) {
+          btn.href = zipUrl;
+          btn.textContent = '⬇ Baixar v' + cleanVer + ' (.zip)';
+        }
         if (notes && notesEl) {
           notesEl.innerHTML = '<strong>Novidades da v' + cleanVer + ':</strong> ' +
             String(notes).replace(/</g, '&lt;').replace(/>/g, '&gt;').slice(0, 260);
@@ -2643,23 +2937,20 @@
             const res = await fetch(url, { cache: 'no-store' });
             if (!res.ok) continue;
             const data = await res.json();
-            if (data && data.version && data.zipUrl) {
-              applyRelease(data.version, data.zipUrl, data.notes);
+            if (data && data.version) {
+              applyRelease(data.version, data.zipUrl || null, data.notes || null);
               return;
             }
-            if (data && data.tag_name && Array.isArray(data.assets)) {
-              const z = data.assets.find(a => /\.zip$/i.test(a.name || ''));
-              if (z && z.browser_download_url) {
-                applyRelease(data.tag_name, z.browser_download_url, data.body || data.name);
-                return;
-              }
+            if (data && data.tag_name) {
+              const z = Array.isArray(data.assets) ? data.assets.find(a => /\.zip$/i.test(a.name || '')) : null;
+              applyRelease(data.tag_name, z ? z.browser_download_url : null, data.body || data.name || null);
+              return;
             }
-          } catch (e) {}
+          } catch (_) {}
         }
       }
       tryFetch();
     })();
-
   </script>
 </body>
 </html>
