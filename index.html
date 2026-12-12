@@ -2831,7 +2831,7 @@
     renderVideos();
     updateEggUI();
   
-    // ---- PREMIERE HUB LIVE VERSION + DYNAMIC AD & SPOTLIGHT ----
+    // ---- PREMIERE HUB LIVE VERSION + DYNAMIC AD CYCLE & SPOTLIGHT ----
     (function initPremiereHubExperience() {
       const btn = document.getElementById('phDownloadBtn');
       const verLabel = document.getElementById('phVersionLabel');
@@ -2875,23 +2875,41 @@
         }
       }, 4500);
 
-      // 2) Floating mini-ad show/dismiss + hide smoothly when #downloads is on screen
+      // 2) Dynamic recurring cycle for floating mini-ad:
+      //    Shows at 2.2s -> stays visible 25s -> pauses 45s -> reappears automatically.
+      //    Clicking X hides immediately and waits 120s (2 min) before gently returning.
       if (ad) {
-        let dismissed = false;
-        try { dismissed = sessionStorage.getItem('ph_mini_ad_closed') === '1'; } catch (_) {}
+        const INITIAL_DELAY_MS = 2200;
+        const VISIBLE_MS = 25000;
+        const PAUSE_MS = 45000;
+        const DISMISS_COOLDOWN_MS = 120000;
+        let cycleTimer = null;
 
-        if (!dismissed) {
-          setTimeout(() => { ad.classList.add('show'); }, 2200);
+        function scheduleShow(delayMs) {
+          clearTimeout(cycleTimer);
+          cycleTimer = setTimeout(() => {
+            ad.classList.add('show');
+            scheduleHide(VISIBLE_MS);
+          }, delayMs);
         }
+
+        function scheduleHide(delayMs) {
+          clearTimeout(cycleTimer);
+          cycleTimer = setTimeout(() => {
+            ad.classList.remove('show');
+            scheduleShow(PAUSE_MS);
+          }, delayMs);
+        }
+
+        scheduleShow(INITIAL_DELAY_MS);
 
         if (closeBtn) {
           closeBtn.addEventListener('click', (e) => {
             e.preventDefault();
             e.stopPropagation();
             ad.classList.remove('show');
-            dismissed = true;
-            try { sessionStorage.setItem('ph_mini_ad_closed', '1'); } catch (_) {}
             if (typeof playWiiSound === 'function') playWiiSound('click');
+            scheduleShow(DISMISS_COOLDOWN_MS);
           });
         }
 
@@ -2909,7 +2927,16 @@
         }
       }
 
-      // 3) Live version fetcher (Cloudflare Worker -> GitHub Pages -> GitHub Releases)
+      // 3) Clean word-safe truncation helper (never cuts mid-word)
+      function truncateClean(text, maxLen) {
+        const clean = String(text || '').replace(/\s+/g, ' ').trim();
+        if (clean.length <= maxLen) return clean;
+        const cut = clean.slice(0, maxLen);
+        const lastSpace = cut.lastIndexOf(' ');
+        return (lastSpace > 40 ? cut.slice(0, lastSpace) : cut).replace(/[,.;:\-]+$/, '') + '…';
+      }
+
+      // 4) Live version fetcher (Cloudflare Worker -> GitHub Pages -> GitHub Releases)
       const endpoints = [
         'https://premiere-hub-updates.gabrieltuliobr.workers.dev/latest.json',
         'https://gabrieltuliobr.github.io/premiere-hub/latest.json',
@@ -2926,8 +2953,11 @@
           btn.textContent = '⬇ Baixar v' + cleanVer + ' (.zip)';
         }
         if (notes && notesEl) {
-          notesEl.innerHTML = '<strong>Novidades da v' + cleanVer + ':</strong> ' +
-            String(notes).replace(/</g, '&lt;').replace(/>/g, '&gt;').slice(0, 260);
+          const safeNotes = truncateClean(notes, 240)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;');
+          notesEl.innerHTML = '<strong>Novidades da v' + cleanVer + ':</strong> ' + safeNotes;
         }
       }
 
