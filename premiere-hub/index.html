@@ -3,1254 +3,1535 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Gabriel Túlio — Premiere Hub 2.0 (Muca + MCP)</title>
-  <meta name="description" content="Premiere Hub 2.0: acelere sua edição no Adobe Premiere Pro com o agente Muca no cantinho, MCP Server nativo (12 tools) e ferramentas de IA na timeline." />
-  <meta property="og:title" content="Gabriel Túlio — Premiere Hub 2.0" />
-  <meta property="og:description" content="Muca no cantinho + MCP Server nativo no Adobe Premiere Pro. Auto-Cut, Auto-Zoom, Legendas IA, Nivelador, Vícios PT-BR, Cenas e Capítulos YouTube." />
-  <meta property="og:image" content="./media/premiere-hub-poster.jpg" />
+  <title>Premiere Hub — Automação e IA na Timeline do Premiere Pro</title>
+  <meta name="description" content="Extensão CEP para Adobe Premiere Pro com Engine local, agente Muca no painel e MCP Server nativo (12 ferramentas): corte de silêncios, auto-zoom, legendas offline e nivelador LUFS." />
+  <meta name="theme-color" content="#0b0b0f" />
+  <meta property="og:title" content="Premiere Hub — Automação e IA na Timeline do Premiere Pro" />
+  <meta property="og:description" content="Corte de silêncios, Auto-Zoom, Legendas offline, Nivelador LUFS, agente Muca no painel e MCP Server nativo (12 tools) direto no Premiere Pro." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://gabrieltuliobr.github.io/portfolio/premiere-hub/" />
+  <meta property="og:image" content="https://gabrieltuliobr.github.io/portfolio/premiere-hub/media/premiere-hub-poster.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Premiere Hub — Automação e IA na Timeline do Premiere Pro" />
+  <meta name="twitter:description" content="Agente Muca no canto do Premiere Pro + MCP Server nativo com 12 ferramentas locais." />
+  <meta name="twitter:image" content="https://gabrieltuliobr.github.io/portfolio/premiere-hub/media/premiere-hub-poster.jpg" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
   <style>
+    /* Tokens herdados exatamente da home do portfólio (J:\portfolio\index.html) */
     :root {
-      --bg: #07090f;
-      --bg-elevated: rgba(17, 21, 32, 0.76);
-      --glass: rgba(255, 255, 255, 0.045);
-      --glass-hover: rgba(255, 255, 255, 0.085);
-      --border: rgba(255, 255, 255, 0.10);
-      --border-gold: rgba(245, 196, 48, 0.42);
-      --text: #f5f7fb;
-      --muted: #9aa4b8;
-      --gold: #f5c430;
-      --gold-strong: #ffcf40;
-      --blue: #60a5fa;
-      --green: #34d399;
-      --radius-lg: 24px;
-      --radius-md: 16px;
-      --radius-pill: 999px;
-      --shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
+      --bg: #0b0b0f;
+      --paper-dark: #131319;
+      --paper-elev: #191922;
+      --paper-line: rgba(255, 255, 255, 0.085);
+      --paper-line-strong: rgba(255, 255, 255, 0.2);
+      --text: #f4f4f6;
+      --text-soft: #a1a1aa;
+      --text-muted: #71717a;
+      --yellow: #ffcb05;
+      --yellow-hover: #ffd633;
+      --yellow-soft: rgba(255, 203, 5, 0.14);
+      --yellow-line: rgba(255, 203, 5, 0.45);
+      --ink: #0b0b0f;
+      --radius-card: 10px;
+      --radius-ctrl: 8px;
+      --radius-tag: 4px;
+      --ease: 150ms cubic-bezier(0.23, 1, 0.32, 1);
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
+
     body {
-      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background:
-        radial-gradient(900px 520px at 14% 6%, rgba(96, 165, 250, 0.16), transparent 60%),
-        radial-gradient(760px 520px at 86% 12%, rgba(245, 196, 48, 0.13), transparent 62%),
-        radial-gradient(880px 600px at 50% 95%, rgba(99, 102, 241, 0.10), transparent 65%),
-        var(--bg);
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
       color: var(--text);
+      font-size: 15px;
       line-height: 1.6;
-      min-height: 100vh;
       overflow-x: hidden;
+      position: relative;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Textura sutil de papel escuro herdada da home */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.055;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Space Grotesk', 'Inter', sans-serif;
+      letter-spacing: -0.025em;
+      line-height: 1.12;
+    }
+
+    code, pre, .font-mono {
+      font-family: 'JetBrains Mono', monospace;
     }
 
     a { color: inherit; text-decoration: none; }
-    code {
-      font-family: "JetBrains Mono", monospace;
-      font-size: 0.88em;
-      background: rgba(255, 255, 255, 0.07);
-      padding: 2px 6px;
-      border-radius: 6px;
-      color: #f8fafc;
-    }
+    button { font-family: inherit; }
 
-    /* Top Glass Header */
-    .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      backdrop-filter: blur(20px) saturate(150%);
-      -webkit-backdrop-filter: blur(20px) saturate(150%);
-      background: rgba(7, 9, 15, 0.78);
-      border-bottom: 1px solid var(--border);
-    }
-    .topbar-inner {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 14px 22px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-    }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-    }
-    .ph-badge {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
-      background: linear-gradient(145deg, rgba(245, 196, 48, 0.22), rgba(20, 24, 34, 0.92));
-      border: 1px solid var(--border-gold);
-      display: grid;
-      place-items: center;
-      color: var(--gold);
-      font-weight: 800;
-      font-size: 14px;
-      box-shadow: 0 8px 24px rgba(245, 196, 48, 0.16);
-    }
-    .brand-sub {
-      font-size: 12px;
-      color: var(--muted);
-      font-weight: 500;
-      display: block;
-      line-height: 1.1;
-    }
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-    .nav-btn {
-      padding: 8px 13px;
-      border-radius: var(--radius-pill);
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--muted);
-      border: 1px solid transparent;
-      transition: all 0.2s ease;
-    }
-    .nav-btn:hover {
-      color: var(--text);
-      background: var(--glass);
-      border-color: var(--border);
-    }
-    .nav-btn-primary {
-      background: linear-gradient(135deg, var(--gold), #e8a912);
-      color: #111318;
-      border-color: transparent;
-      box-shadow: 0 8px 24px rgba(245, 196, 48, 0.28);
-    }
-    .nav-btn-primary:hover {
-      background: linear-gradient(135deg, var(--gold-strong), #f5b820);
-      color: #090b10;
-      transform: translateY(-1px);
+    :focus-visible {
+      outline: 2px solid var(--yellow);
+      outline-offset: 2px;
     }
 
     .container {
-      max-width: 1120px;
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 1080px;
       margin: 0 auto;
       padding: 0 22px;
     }
 
-    /* Hero */
-    .hero {
-      padding: 58px 0 34px;
-      text-align: center;
+    /* Topbar alinhada com a home (1080px, fosca, sem blur) */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--bg);
+      border-bottom: 1px solid var(--paper-line);
     }
-    .pill-row {
+
+    .topbar-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 13px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .brand {
       display: inline-flex;
       align-items: center;
       gap: 10px;
-      flex-wrap: wrap;
-      justify-content: center;
-      padding: 6px 15px;
-      border-radius: var(--radius-pill);
-      background: var(--glass);
-      border: 1px solid var(--border);
-      font-size: 12.5px;
-      color: var(--muted);
-      margin-bottom: 22px;
-      backdrop-filter: blur(12px);
+      color: var(--text);
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 1.08rem;
+      min-width: 0;
+      white-space: nowrap;
     }
-    .pill-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--green);
-      box-shadow: 0 0 12px rgba(52, 211, 153, 0.8);
-    }
-    .hero h1 {
-      font-size: clamp(2.1rem, 4.9vw, 3.65rem);
-      line-height: 1.08;
-      letter-spacing: -0.035em;
-      font-weight: 800;
-      margin-bottom: 18px;
-    }
-    .hero h1 .accent {
-      background: linear-gradient(90deg, var(--gold), #ffe58f, var(--blue));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-    .hero p {
-      max-width: 720px;
-      margin: 0 auto 28px;
-      color: var(--muted);
-      font-size: clamp(1rem, 1.8vw, 1.12rem);
-    }
-    .hero p strong { color: var(--text); }
 
-    .cta-row {
+    .brand-dot {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      background: var(--yellow);
+      color: var(--ink);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .nav-links {
       display: flex;
       align-items: center;
-      justify-content: center;
-      gap: 12px;
+      gap: 4px;
       flex-wrap: wrap;
-      margin-bottom: 16px;
     }
+
+    .nav-links a {
+      color: var(--text-soft);
+      font-size: 0.88rem;
+      font-weight: 500;
+      padding: 6px 11px;
+      border-radius: var(--radius-ctrl);
+      transition: color var(--ease), background-color var(--ease);
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    /* Botões no padrão exato da home (sem glow, sem pílula 999px) */
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
-      padding: 13px 24px;
-      border-radius: var(--radius-pill);
+      font-family: 'Space Grotesk', 'Inter', sans-serif;
       font-weight: 700;
-      font-size: 14.5px;
-      cursor: pointer;
-      border: 1px solid var(--border);
-      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease, border-color 0.2s ease;
-    }
-    .btn-gold {
-      background: linear-gradient(135deg, var(--gold), #e5a50d);
-      color: #0e1015;
-      border-color: transparent;
-      box-shadow: 0 14px 36px rgba(245, 196, 48, 0.28);
-    }
-    .btn-gold:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 18px 42px rgba(245, 196, 48, 0.38);
-    }
-    .btn-glass {
-      background: var(--glass);
+      font-size: 0.9rem;
+      padding: 10px 16px;
+      border-radius: var(--radius-ctrl);
+      border: 1px solid var(--paper-line);
+      background: var(--paper-elev);
       color: var(--text);
-      backdrop-filter: blur(12px);
-    }
-    .btn-glass:hover {
-      background: var(--glass-hover);
-      border-color: rgba(255, 255, 255, 0.2);
-      transform: translateY(-2px);
-    }
-    .meta-line {
-      font-size: 12.5px;
-      color: var(--muted);
-      font-family: "JetBrains Mono", monospace;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color var(--ease), border-color var(--ease), color var(--ease), transform var(--ease);
+      user-select: none;
     }
 
-    /* Demo Video / GIF Showcase (16:9 responsivo — fácil trocar o <video> por clipe/GIF v2.0) */
-    .video-shell {
-      margin: 34px auto 0;
-      max-width: 960px;
-      border-radius: var(--radius-lg);
-      padding: 12px;
-      background: linear-gradient(155deg, rgba(255, 255, 255, 0.11), rgba(255, 255, 255, 0.02));
-      border: 1px solid var(--border);
-      box-shadow: var(--shadow);
-      backdrop-filter: blur(24px);
+    .btn:hover {
+      border-color: var(--yellow-line);
+      background: #20202b;
     }
-    .video-frame {
-      position: relative;
-      border-radius: 16px;
+
+    .btn:active { transform: scale(0.98); }
+
+    .btn-yellow {
+      background: var(--yellow);
+      color: var(--ink);
+      border-color: var(--yellow);
+    }
+
+    .btn-yellow:hover {
+      background: var(--yellow-hover);
+      border-color: var(--yellow-hover);
+      color: var(--ink);
+    }
+
+    .btn-sm {
+      padding: 7px 13px;
+      font-size: 0.84rem;
+    }
+
+    .btn svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+    }
+
+    /* Seções */
+    .section {
+      padding: 58px 0;
+      border-top: 1px solid var(--paper-line);
+    }
+
+    .section-title {
+      font-size: clamp(1.5rem, 2.8vw, 2.05rem);
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .section-sub {
+      color: var(--text-soft);
+      font-size: 0.95rem;
+      max-width: 640px;
+      margin-bottom: 26px;
+    }
+
+    /* Hero Assimétrico (2 colunas) */
+    .hero {
+      padding: 56px 0 58px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
+      gap: 36px;
+      align-items: center;
+    }
+
+    .hero-copy { min-width: 0; }
+
+    .hero h1 {
+      font-size: clamp(2rem, 3.8vw, 2.95rem);
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .hero-lead {
+      font-size: 1rem;
+      color: var(--text-soft);
+      max-width: 500px;
+      margin-bottom: 24px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 18px;
+      padding-top: 18px;
+      border-top: 1px dashed rgba(255, 255, 255, 0.14);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      color: var(--text-soft);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .hero-meta strong {
+      color: var(--yellow);
+      font-weight: 700;
+    }
+
+    /* Janela do player de vídeo */
+    .player-sheet {
+      background: var(--paper-dark);
+      border: 1px solid var(--paper-line);
+      border-radius: var(--radius-card);
       overflow: hidden;
-      background: #05070c;
-      aspect-ratio: 16 / 9;
+      min-width: 0;
     }
-    .video-frame video,
-    .video-frame img {
+
+    .player-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 13px;
+      background: var(--paper-elev);
+      border-bottom: 1px solid var(--paper-line);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      color: var(--text-soft);
+    }
+
+    .player-bar-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .player-bar-left svg {
+      width: 14px;
+      height: 14px;
+      color: var(--yellow);
+      flex-shrink: 0;
+    }
+
+    .player-stage {
+      aspect-ratio: 16 / 9;
+      background: #07070a;
+    }
+
+    .player-stage video {
       width: 100%;
       height: 100%;
       display: block;
       object-fit: cover;
     }
-    .video-badge {
-      position: absolute;
-      top: 12px;
-      left: 12px;
-      z-index: 2;
+
+    /* Painéis Dark Paper (mesmo vocabulário da home, raio contido 10px) */
+    .split-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .sheet {
+      background: var(--paper-dark);
+      border: 1px solid var(--paper-line);
+      border-radius: var(--radius-card);
+      padding: 20px;
+      min-width: 0;
+      transition: border-color var(--ease);
+    }
+
+    .sheet:hover { border-color: rgba(255, 203, 5, 0.26); }
+
+    .sheet-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .sheet-title-wrap {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      padding: 5px 11px;
-      border-radius: var(--radius-pill);
-      background: rgba(7, 9, 15, 0.78);
-      border: 1px solid var(--border-gold);
-      font-size: 11.5px;
-      font-weight: 700;
-      color: var(--gold);
-      backdrop-filter: blur(10px);
-      pointer-events: none;
+      gap: 8px;
+      min-width: 0;
     }
-    .video-caption {
+
+    .sheet-title-wrap svg {
+      width: 17px;
+      height: 17px;
+      color: var(--yellow);
+      flex-shrink: 0;
+    }
+
+    .sheet-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .inline-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      font-weight: 500;
+      color: var(--text-soft);
+      background: var(--paper-elev);
+      border: 1px solid var(--paper-line);
+      border-radius: var(--radius-tag);
+      padding: 2px 7px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .inline-tag-yellow {
+      color: var(--yellow);
+      background: var(--yellow-soft);
+      border-color: var(--yellow-line);
+    }
+
+    .sheet p {
+      font-size: 0.9rem;
+      color: var(--text-soft);
+      margin-bottom: 14px;
+    }
+
+    .cmd-list {
+      list-style: none;
+      border-top: 1px dashed rgba(255, 255, 255, 0.14);
+    }
+
+    .cmd-list li {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 10px;
+      align-items: baseline;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--paper-line);
+    }
+
+    .cmd-list li:last-child { border-bottom: 0; }
+
+    .cmd-quote {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      color: var(--text);
+      overflow-wrap: break-word;
+    }
+
+    .cmd-target {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--yellow);
+      white-space: nowrap;
+    }
+
+    .state-row {
       display: flex;
-      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .state-chip {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--text-soft);
+      background: var(--bg);
+      border: 1px solid var(--paper-line);
+      border-radius: var(--radius-tag);
+      padding: 3px 8px;
+    }
+
+    /* Bloco de código MCP */
+    .code-box {
+      background: var(--bg);
+      border: 1px solid var(--paper-line);
+      border-radius: var(--radius-ctrl);
+      overflow: hidden;
+    }
+
+    .code-head {
+      display: flex;
       align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 12px;
+      background: var(--paper-elev);
+      border-bottom: 1px solid var(--paper-line);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--text-soft);
+    }
+
+    .code-pre {
+      padding: 12px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      line-height: 1.55;
+      color: #e4e4e7;
+      overflow-x: auto;
+      white-space: pre;
+    }
+
+    .copy-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 9px;
+      border-radius: var(--radius-tag);
+      border: 1px solid var(--paper-line);
+      background: var(--paper-dark);
+      color: var(--text-soft);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      cursor: pointer;
+      transition: color var(--ease), border-color var(--ease);
+    }
+
+    .copy-btn:hover {
+      color: var(--yellow);
+      border-color: var(--yellow-line);
+    }
+
+    .copy-btn svg { width: 12px; height: 12px; }
+
+    /* Lista densa e escaneável das 12 ferramentas */
+    .tools-ledger {
+      background: var(--paper-dark);
+      border: 1px solid var(--paper-line);
+      border-radius: var(--radius-card);
+      overflow: hidden;
+    }
+
+    .tools-ledger-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
       flex-wrap: wrap;
       gap: 10px;
-      padding: 12px 8px 4px;
-      font-size: 13px;
-      color: var(--muted);
+      padding: 12px 16px;
+      background: var(--paper-elev);
+      border-bottom: 1px solid var(--paper-line);
+      font-size: 0.86rem;
+      font-weight: 600;
     }
 
-    /* Sections */
-    section {
-      padding: 56px 0;
-    }
-    .section-head {
-      margin-bottom: 28px;
-    }
-    .section-kicker {
-      display: inline-block;
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.09em;
-      text-transform: uppercase;
-      color: var(--gold);
-      margin-bottom: 8px;
-    }
-    .section-head h2 {
-      font-size: clamp(1.55rem, 3vw, 2.25rem);
-      letter-spacing: -0.025em;
-      margin-bottom: 8px;
-    }
-    .section-head p {
-      color: var(--muted);
-      max-width: 700px;
-    }
-
-    /* Grids & Cards */
-    .grid-3 {
+    .tools-ledger-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 16px;
-    }
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
-      gap: 18px;
-    }
-    .card {
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 22px;
-      backdrop-filter: blur(16px);
-      transition: border-color 0.2s ease, transform 0.2s ease;
-    }
-    .card:hover {
-      border-color: var(--border-gold);
-      transform: translateY(-2px);
-    }
-    .card-tag {
-      display: inline-block;
-      font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--gold);
-      background: rgba(245, 196, 48, 0.10);
-      border: 1px solid rgba(245, 196, 48, 0.28);
-      padding: 3px 9px;
-      border-radius: var(--radius-pill);
-      margin-bottom: 12px;
-    }
-    .card-tag.tag-starter {
-      color: #7cc4ff;
-      background: rgba(96, 165, 250, 0.12);
-      border-color: rgba(96, 165, 250, 0.32);
-    }
-    .card-tag.tag-free {
-      color: var(--green);
-      background: rgba(52, 211, 153, 0.11);
-      border-color: rgba(52, 211, 153, 0.30);
-    }
-    .card h3 {
-      font-size: 1.08rem;
-      margin-bottom: 8px;
-      letter-spacing: -0.015em;
-    }
-    .card p {
-      font-size: 0.93rem;
-      color: var(--muted);
+      grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 
-    /* Muca + MCP Dual Spotlight */
-    .mode-card {
-      background: linear-gradient(155deg, rgba(24, 30, 46, 0.85), rgba(11, 14, 22, 0.92));
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 26px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      box-shadow: var(--shadow);
+    .tool-row {
+      padding: 13px 16px;
+      border-right: 1px solid var(--paper-line);
+      border-bottom: 1px solid var(--paper-line);
+      min-width: 0;
     }
-    .mode-card.mode-highlight {
-      border-color: var(--border-gold);
-      background: linear-gradient(155deg, rgba(245, 196, 48, 0.09), rgba(15, 19, 30, 0.92));
-    }
-    .mode-head {
+
+    .tool-row:nth-child(3n) { border-right: 0; }
+    .tool-row:nth-last-child(-n+3) { border-bottom: 0; }
+
+    .tool-row-top {
       display: flex;
       align-items: center;
-      gap: 12px;
-    }
-    .muca-orb {
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      flex-shrink: 0;
-      background: radial-gradient(circle at 35% 30%, #ffe066, #f5c430 62%, #d49b00);
-      border: 1.5px solid rgba(255, 225, 115, 0.8);
-      display: grid;
-      place-items: center;
-      box-shadow: 0 0 22px rgba(245, 196, 48, 0.32);
-    }
-    .mcp-orb {
-      width: 44px;
-      height: 44px;
-      border-radius: 14px;
-      flex-shrink: 0;
-      background: linear-gradient(135deg, rgba(96, 165, 250, 0.22), rgba(52, 211, 153, 0.14));
-      border: 1px solid rgba(96, 165, 250, 0.42);
-      display: grid;
-      place-items: center;
-      font-family: "JetBrains Mono", monospace;
-      font-weight: 700;
-      font-size: 13px;
-      color: var(--blue);
-    }
-    .mode-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
+      justify-content: space-between;
       gap: 8px;
-      font-size: 0.92rem;
-      color: #d6deed;
+      margin-bottom: 4px;
     }
-    .mode-list li::before {
-      content: "✓ ";
-      color: var(--green);
-      font-weight: 800;
-    }
-    .mcp-snippet {
-      background: rgba(5, 7, 12, 0.85);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px 14px;
-      font-family: "JetBrains Mono", monospace;
-      font-size: 12px;
-      color: #cbd5e1;
-      overflow-x: auto;
-      line-height: 1.5;
-    }
-    .mcp-snippet .k { color: #7cc4ff; }
-    .mcp-snippet .s { color: #fde047; }
 
-    /* Plans Section (#planos) */
+    .tool-name-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .tool-name-wrap svg {
+      width: 13px;
+      height: 13px;
+      color: var(--text-soft);
+      flex-shrink: 0;
+    }
+
+    .tool-id {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--text);
+      overflow-wrap: anywhere;
+    }
+
+    .tool-tier {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .tool-tier.is-pro { color: var(--yellow); }
+
+    .tool-desc {
+      font-size: 0.82rem;
+      color: var(--text-soft);
+      line-height: 1.45;
+    }
+
+    /* Planos (#planos) — Grid definitivo nos <li> sem overflow */
     .plans-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 18px;
+      gap: 16px;
       align-items: stretch;
+      margin-bottom: 22px;
     }
-    @media (max-width: 900px) {
-      .plans-grid { grid-template-columns: 1fr; }
-    }
+
     .plan-card {
-      position: relative;
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 28px 24px 24px;
+      background: var(--paper-dark);
+      border: 1px solid var(--paper-line);
+      border-radius: var(--radius-card);
+      padding: 22px 20px 20px;
       display: flex;
       flex-direction: column;
-      gap: 16px;
-      backdrop-filter: blur(18px);
-      transition: transform 0.2s ease, border-color 0.2s ease;
+      gap: 15px;
+      min-width: 0;
+      transition: border-color var(--ease);
     }
-    .plan-card:hover { transform: translateY(-3px); border-color: rgba(255, 255, 255, 0.22); }
+
+    .plan-card:hover { border-color: var(--paper-line-strong); }
+
     .plan-card.plan-pro {
-      border: 1.5px solid var(--gold);
-      background: linear-gradient(160deg, rgba(245, 196, 48, 0.13), rgba(16, 20, 32, 0.94) 48%);
-      box-shadow: 0 24px 60px rgba(245, 196, 48, 0.14);
+      background: var(--paper-elev);
+      border-color: var(--yellow);
     }
-    .plan-ribbon {
-      position: absolute;
-      top: -12px;
-      right: 20px;
-      padding: 4px 12px;
-      border-radius: var(--radius-pill);
-      background: linear-gradient(135deg, var(--gold), #e5a50d);
-      color: #0e1015;
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      box-shadow: 0 8px 20px rgba(245, 196, 48, 0.35);
+
+    .plan-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
     }
+
     .plan-name {
-      font-size: 1.25rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 700;
     }
+
     .plan-price {
       display: flex;
       align-items: baseline;
       gap: 6px;
-      margin-top: 2px;
+      margin-top: 6px;
     }
-    .plan-price .amount {
-      font-size: 2.15rem;
-      font-weight: 800;
+
+    .plan-amount {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.75rem;
+      font-weight: 700;
       letter-spacing: -0.03em;
+      font-variant-numeric: tabular-nums;
       color: var(--text);
     }
-    .plan-price .period {
-      font-size: 0.9rem;
-      color: var(--muted);
-      font-weight: 500;
+
+    .plan-period {
+      font-size: 0.84rem;
+      color: var(--text-soft);
     }
+
     .plan-desc {
-      font-size: 0.9rem;
-      color: var(--muted);
-      min-height: 44px;
+      font-size: 0.86rem;
+      color: var(--text-soft);
+      line-height: 1.5;
     }
+
     .plan-features {
       list-style: none;
       display: flex;
       flex-direction: column;
       gap: 10px;
       flex: 1;
-      border-top: 1px solid var(--border);
-      padding-top: 16px;
-      font-size: 0.91rem;
-      color: #dde4f2;
-    }
-    .plan-features li {
-      display: flex;
-      align-items: flex-start;
-      gap: 9px;
-      line-height: 1.45;
-    }
-    .plan-features li::before {
-      content: "✓";
-      color: var(--green);
-      font-weight: 800;
-      flex-shrink: 0;
-    }
-    .plan-pro .plan-features li::before { color: var(--gold); }
-    .plan-cta {
-      width: 100%;
-      margin-top: 6px;
+      padding-top: 14px;
+      border-top: 1px dashed rgba(255, 255, 255, 0.14);
     }
 
-    /* Missions & Referral Strip */
-    .perk-card {
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.05), rgba(14, 18, 28, 0.88));
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 24px;
-      display: flex;
-      flex-direction: column;
+    .plan-features li {
+      display: grid;
+      grid-template-columns: 16px minmax(0, 1fr);
       gap: 10px;
+      align-items: start;
+      font-size: 0.875rem;
+      line-height: 1.45;
+      color: #d4d4d8;
+      overflow-wrap: break-word;
     }
-    .perk-pills {
+
+    .plan-features li svg {
+      width: 15px;
+      height: 15px;
+      margin-top: 2px;
+      color: var(--text-soft);
+    }
+
+    .plan-pro .plan-features li svg { color: var(--yellow); }
+    .plan-features li span { min-width: 0; overflow-wrap: break-word; }
+    .plan-features li strong { color: var(--text); font-weight: 600; }
+    .plan-cta { width: 100%; }
+
+    /* Tabela comparativa enxuta */
+    .table-wrap {
+      background: var(--paper-dark);
+      border: 1px solid var(--paper-line);
+      border-radius: var(--radius-card);
+      overflow-x: auto;
+    }
+
+    .compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 520px;
+      font-size: 0.85rem;
+    }
+
+    .compare-table th,
+    .compare-table td {
+      padding: 10px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--paper-line);
+    }
+
+    .compare-table thead th {
+      background: var(--paper-elev);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--text-soft);
+    }
+
+    .compare-table thead th.col-pro { color: var(--yellow); }
+    .compare-table tbody tr:last-child td { border-bottom: 0; }
+
+    .compare-table td:not(:first-child),
+    .compare-table th:not(:first-child) {
+      text-align: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-variant-numeric: tabular-nums;
+      width: 120px;
+    }
+
+    .compare-table td:first-child { color: var(--text-soft); }
+    .cell-yes { color: var(--text); }
+    .cell-accent { color: var(--yellow); }
+    .cell-no { color: var(--text-muted); }
+
+    /* Missões + Indique e Ganhe */
+    .perks-strip {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .perk-metrics {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      margin-top: 4px;
-    }
-    .perk-pill {
-      font-family: "JetBrains Mono", monospace;
-      font-size: 12px;
-      font-weight: 600;
-      padding: 4px 10px;
-      border-radius: var(--radius-pill);
-      background: rgba(245, 196, 48, 0.10);
-      border: 1px solid rgba(245, 196, 48, 0.28);
-      color: var(--gold);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      font-variant-numeric: tabular-nums;
+      color: var(--text);
     }
 
-    /* FAQ Accordion (<details>) */
-    .faq-list {
+    .perk-metrics span {
+      padding: 4px 8px;
+      border-radius: var(--radius-tag);
+      background: var(--bg);
+      border: 1px solid var(--paper-line);
+    }
+
+    /* Download & Instalação */
+    .download-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .release-notes {
+      padding: 12px 14px;
+      background: var(--bg);
+      border: 1px solid var(--paper-line);
+      border-radius: var(--radius-ctrl);
+      font-size: 0.85rem;
+      color: var(--text-soft);
+      margin: 12px 0 16px;
+      white-space: pre-line;
+      overflow-wrap: break-word;
+    }
+
+    .inline-copy-row {
       display: flex;
-      flex-direction: column;
-      gap: 12px;
-      max-width: 820px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 12px;
+      background: var(--bg);
+      border: 1px solid var(--paper-line);
+      border-radius: var(--radius-ctrl);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      color: var(--text);
+      margin-top: 8px;
+      min-width: 0;
     }
-    details.faq-item {
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 16px 20px;
-      transition: border-color 0.2s ease;
+
+    .inline-copy-row span { min-width: 0; overflow-wrap: anywhere; }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
     }
-    details.faq-item[open] {
-      border-color: var(--border-gold);
+
+    .step-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--ink);
+      background: var(--yellow);
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 10px;
     }
+
+    .step-box h3 { font-size: 1rem; margin-bottom: 6px; }
+    .step-box p { font-size: 0.86rem; color: var(--text-soft); margin-bottom: 0; }
+
+    /* FAQ (<details>) com divisores 1px */
+    .faq-list {
+      max-width: 780px;
+      border-top: 1px solid var(--paper-line);
+    }
+
+    details.faq-item { border-bottom: 1px solid var(--paper-line); }
+
     details.faq-item summary {
       list-style: none;
       cursor: pointer;
+      padding: 15px 0;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
-      font-weight: 700;
-      font-size: 1rem;
+      gap: 16px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.98rem;
+      font-weight: 600;
       color: var(--text);
+      transition: color var(--ease);
     }
+
     details.faq-item summary::-webkit-details-marker { display: none; }
+    details.faq-item summary:hover { color: var(--yellow); }
+
     details.faq-item summary::after {
       content: "+";
-      font-size: 1.25rem;
-      font-weight: 600;
-      color: var(--gold);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.05rem;
+      color: var(--text-soft);
       flex-shrink: 0;
-      transition: transform 0.2s ease;
     }
+
     details.faq-item[open] summary::after {
       content: "−";
+      color: var(--yellow);
     }
+
     details.faq-item p {
-      margin-top: 12px;
-      color: var(--muted);
-      font-size: 0.94rem;
-      line-height: 1.6;
+      padding: 0 0 15px;
+      font-size: 0.9rem;
+      color: var(--text-soft);
+      max-width: 700px;
     }
 
-    /* Download Box */
-    .download-panel {
-      background: linear-gradient(145deg, rgba(245, 196, 48, 0.09), rgba(17, 21, 32, 0.88));
-      border: 1px solid var(--border-gold);
-      border-radius: var(--radius-lg);
-      padding: 30px;
-      display: grid;
-      grid-template-columns: 1.35fr 1fr;
-      gap: 28px;
-      align-items: center;
-      box-shadow: var(--shadow);
+    /* Footer */
+    footer {
+      position: relative;
+      z-index: 2;
+      border-top: 1px solid var(--paper-line);
+      padding: 30px 0 42px;
+      color: var(--text-soft);
+      font-size: 0.84rem;
     }
-    @media (max-width: 820px) {
-      .download-panel { grid-template-columns: 1fr; }
-    }
-    .release-notes {
-      margin-top: 14px;
-      padding: 14px 16px;
-      border-radius: 12px;
-      background: rgba(0, 0, 0, 0.28);
-      border: 1px solid var(--border);
-      font-size: 13.5px;
-      color: #d6deed;
-    }
-    .code-copy {
+
+    .footer-inner {
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       justify-content: space-between;
-      gap: 10px;
-      background: rgba(5, 7, 12, 0.8);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 11px 14px;
-      font-family: "JetBrains Mono", monospace;
-      font-size: 12.5px;
-      color: #e6edf9;
-      margin-top: 10px;
-      overflow-x: auto;
-    }
-    .copy-btn {
-      flex-shrink: 0;
-      padding: 6px 11px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--glass);
-      color: var(--text);
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .copy-btn:hover { background: var(--glass-hover); }
-
-    .steps {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      flex-wrap: wrap;
       gap: 16px;
-      margin-top: 22px;
-    }
-    .step-num {
-      width: 30px;
-      height: 30px;
-      border-radius: 9px;
-      background: rgba(245, 196, 48, 0.14);
-      border: 1px solid var(--border-gold);
-      color: var(--gold);
-      font-weight: 800;
-      font-size: 14px;
-      display: grid;
-      place-items: center;
-      margin-bottom: 12px;
     }
 
-    /* Checkout Modal (quando CHECKOUT_CONFIG URLs estiverem vazias) */
-    .checkout-backdrop {
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .footer-links a {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      color: var(--text-soft);
+      transition: color var(--ease);
+    }
+
+    .footer-links a:hover { color: var(--yellow); }
+    .footer-links a svg { width: 14px; height: 14px; }
+
+    /* Modal de Checkout (fosco, sólido, sem blur) */
+    .modal-scrim {
       position: fixed;
       inset: 0;
-      z-index: 10000;
-      background: rgba(5, 7, 12, 0.82);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
+      z-index: 100;
+      background: rgba(11, 11, 15, 0.86);
       display: none;
       align-items: center;
       justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-scrim.open { display: flex; }
+
+    .modal-box {
+      width: 100%;
+      max-width: 440px;
+      background: var(--paper-dark);
+      border: 1px solid var(--yellow-line);
+      border-radius: var(--radius-card);
       padding: 20px;
     }
-    .checkout-backdrop.open { display: flex; }
-    .checkout-modal {
-      width: 100%;
-      max-width: 460px;
-      background: #101420;
-      border: 1px solid var(--border-gold);
-      border-radius: 20px;
-      padding: 26px;
-      box-shadow: 0 28px 72px rgba(0, 0, 0, 0.65);
-    }
-    .checkout-modal-head {
+
+    .modal-head {
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
       gap: 12px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
-    .checkout-close {
-      width: 32px;
-      height: 32px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--glass);
-      color: var(--text);
-      font-size: 15px;
+
+    .modal-title {
+      font-size: 1.12rem;
+      font-weight: 700;
+      margin-top: 6px;
+    }
+
+    .modal-close {
+      width: 30px;
+      height: 30px;
+      border-radius: var(--radius-ctrl);
+      border: 1px solid var(--paper-line);
+      background: var(--paper-elev);
+      color: var(--text-soft);
       cursor: pointer;
       display: grid;
       place-items: center;
       flex-shrink: 0;
     }
-    .checkout-close:hover { background: var(--glass-hover); }
-    .checkout-actions {
+
+    .modal-close:hover {
+      border-color: var(--yellow-line);
+      color: var(--yellow);
+    }
+
+    .modal-actions {
       display: flex;
       flex-direction: column;
-      gap: 10px;
-      margin-top: 18px;
-    }
-    .checkout-actions .btn { width: 100%; }
-
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 36px 0 48px;
-      color: var(--muted);
-      font-size: 13px;
-    }
-    .footer-inner {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      flex-wrap: wrap;
-      gap: 18px;
-    }
-    .disclaimer {
-      max-width: 680px;
-      font-size: 12.2px;
-      color: #7d879c;
-      margin-top: 8px;
-    }
-
-    /* ---- DYNAMIC PORTFOLIO CROSS-PROMO FLOATING MINI-AD ---- */
-    .pf-mini-ad {
-      position: fixed;
-      right: 20px;
-      bottom: 22px;
-      width: 292px;
-      z-index: 9990;
-      border-radius: 18px;
-      padding: 14px 16px 15px;
-      background: rgba(14, 17, 26, 0.9);
-      backdrop-filter: blur(18px) saturate(150%);
-      -webkit-backdrop-filter: blur(18px) saturate(150%);
-      border: 1px solid rgba(250, 204, 21, 0.28);
-      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.55);
-      transform: translateY(24px) scale(0.96);
-      opacity: 0;
-      pointer-events: none;
-      transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
-    }
-    .pf-mini-ad.show {
-      transform: translateY(0) scale(1);
-      opacity: 1;
-      pointer-events: auto;
-    }
-    .pf-mini-ad-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
       gap: 8px;
-      margin-bottom: 8px;
+      margin-top: 16px;
     }
-    .pf-mini-ad-tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      color: #fde047;
+
+    .modal-actions .btn { width: 100%; }
+
+    /* Responsividade (1280px, 768px, 375px) */
+    @media (max-width: 960px) {
+      .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 26px; }
+      .tools-ledger-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .tool-row:nth-child(3n) { border-right: 1px solid var(--paper-line); }
+      .tool-row:nth-child(2n) { border-right: 0; }
+      .tool-row:nth-last-child(-n+3) { border-bottom: 1px solid var(--paper-line); }
+      .tool-row:nth-last-child(-n+2) { border-bottom: 0; }
+      .plans-grid, .download-grid, .steps-grid { grid-template-columns: minmax(0, 1fr); }
     }
-    .pf-mini-ad-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: #22c55e;
-      box-shadow: 0 0 8px #22c55e;
+
+    @media (max-width: 720px) {
+      .split-2, .perks-strip { grid-template-columns: minmax(0, 1fr); }
+      .tools-ledger-grid { grid-template-columns: minmax(0, 1fr); }
+      .tool-row { border-right: 0 !important; border-bottom: 1px solid var(--paper-line) !important; }
+      .tool-row:last-child { border-bottom: 0 !important; }
     }
-    .pf-mini-ad-close {
-      width: 24px;
-      height: 24px;
-      border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      background: rgba(255, 255, 255, 0.06);
-      color: #e2e8f0;
-      font-size: 12px;
-      cursor: pointer;
-      display: grid;
-      place-items: center;
-    }
-    .pf-mini-ad-close:hover {
-      background: rgba(239, 68, 68, 0.85);
-      color: #fff;
-    }
-    .pf-mini-ad-title {
-      font-size: 14px;
-      font-weight: 800;
-      color: #f8fafc;
-      margin-bottom: 4px;
-    }
-    .pf-mini-ad-copy {
-      font-size: 12.5px;
-      line-height: 1.4;
-      color: #cbd5e1;
-      min-height: 36px;
-      margin-bottom: 11px;
-      transition: opacity 0.26s ease;
-    }
-    .pf-mini-ad-cta {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 100%;
-      padding: 9px 12px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, #facc15, #eab308);
-      color: #090b10;
-      font-size: 12.5px;
-      font-weight: 800;
-      text-decoration: none;
-      transition: transform 0.2s ease, filter 0.2s ease;
-    }
-    .pf-mini-ad-cta:hover {
-      transform: translateY(-1px);
-      filter: brightness(1.06);
-    }
-    @media (max-width: 640px) {
-      .topbar-inner { padding: 12px 14px; }
-      .nav-btn { padding: 6px 10px; font-size: 12px; }
-      .pf-mini-ad {
-        right: 12px;
-        left: 12px;
-        bottom: 14px;
-        width: auto;
-      }
+
+    @media (max-width: 560px) {
+      .container, .topbar-inner { padding-left: 16px; padding-right: 16px; }
+      .hero { padding: 36px 0 42px; }
+      .section { padding: 42px 0; }
+      .nav-hide-sm { display: none; }
+      .cmd-list li { grid-template-columns: minmax(0, 1fr); gap: 2px; }
     }
   </style>
 </head>
 <body>
   <header class="topbar">
     <div class="topbar-inner">
-      <a class="brand" href="./">
-        <span class="ph-badge">PH</span>
-        <span>
-          Premiere Hub <span style="color: var(--gold); font-size: 12px;">2.0</span>
-          <span class="brand-sub">por Gabriel Túlio</span>
+      <a href="./" class="brand">
+        <span class="brand-dot" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16"/><path d="M4 12h10"/><path d="M4 18h13"/><path d="M18 11v8"/></svg>
         </span>
+        <span>Premiere<span style="color: var(--yellow);">Hub</span></span>
       </a>
       <nav class="nav-links" aria-label="Navegação principal">
-        <a class="nav-btn" href="../">← Voltar ao Portfólio</a>
-        <a class="nav-btn" href="#muca-mcp">Muca + MCP</a>
-        <a class="nav-btn" href="#ferramentas">Ferramentas</a>
-        <a class="nav-btn" href="#planos">Planos</a>
-        <a class="nav-btn" href="#faq">FAQ</a>
-        <a class="nav-btn nav-btn-primary" href="#download">Baixar Grátis</a>
+        <a href="../">← Tuio.mp4</a>
+        <a class="nav-hide-sm" href="#muca-mcp">Muca &amp; MCP</a>
+        <a class="nav-hide-sm" href="#ferramentas">Ferramentas</a>
+        <a href="#planos">Planos</a>
+        <a class="nav-hide-sm" href="#faq">FAQ</a>
       </nav>
+      <a class="btn btn-yellow btn-sm" href="#download">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+        <span>Baixar</span>
+      </a>
     </div>
   </header>
 
   <main class="container">
-    <!-- 1. HERO -->
+    <!-- HERO ASSIMÉTRICO (2 COLUNAS) -->
     <section class="hero">
-      <div class="pill-row">
-        <span class="pill-dot"></span>
-        <span>Premiere Hub 2.0 · Muca no Cantinho + MCP Server Nativo</span>
-        <strong id="hero-version" style="color: var(--gold);">Carregando versão...</strong>
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <h1>Automação e IA na timeline do Premiere Pro.</h1>
+          <p class="hero-lead">
+            Extensão CEP com Engine local, agente Muca no canto do painel e MCP Server nativo para ligar Claude, GPT, Grok ou Ollama direto nas ferramentas do seu projeto.
+          </p>
+          <div class="hero-actions">
+            <a id="hero-download-btn" class="btn btn-yellow" href="https://github.com/gabrieltulioBR/premiere-hub/releases/latest" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+              <span>Baixar Grátis</span>
+            </a>
+            <a class="btn" href="#planos">Ver planos</a>
+          </div>
+          <div class="hero-meta" id="hero-meta">
+            <strong id="hero-version">v2.0</strong>
+            <span>Windows 10/11</span>
+            <span>Premiere Pro CEP</span>
+            <span>Engine 127.0.0.1</span>
+          </div>
+        </div>
+
+        <div class="player-sheet" id="demo-showcase">
+          <div class="player-bar">
+            <span class="player-bar-left">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m10 9 5 3-5 3V9Z"/></svg>
+              <span>premiere-hub-lancamento.mp4</span>
+            </span>
+            <span>16:9</span>
+          </div>
+          <div class="player-stage">
+            <video controls preload="metadata" playsinline poster="./media/premiere-hub-poster.jpg">
+              <source src="./media/premiere-hub-lancamento.mp4" type="video/mp4" />
+              <source src="./media/premiere-hub-teaser.mp4" type="video/mp4" />
+              Seu navegador não suporta vídeo HTML5.
+            </video>
+          </div>
+        </div>
       </div>
-      <h1>
-        Edite mais rápido no <span class="accent">Premiere Pro</span> com IA direto na timeline.
-      </h1>
-      <p>
-        Corte silêncios, aplique zoom, gere legendas e nivele voz sem sair do seu projeto. Use o <strong>Muca no cantinho</strong> do painel em português ou conecte seu <strong>Claude, GPT, Grok ou Ollama</strong> em 1 clique pelo <strong>MCP Server nativo</strong>.
+    </section>
+
+    <!-- MUCA + MCP SPLIT TÉCNICO + 12 FERRAMENTAS -->
+    <section class="section" id="muca-mcp">
+      <h2 class="section-title">Muca no painel e MCP Server em 1 clique</h2>
+      <p class="section-sub">
+        Execute comandos de edição em português no canto do Premiere ou conecte qualquer cliente MCP na Engine local sem subir mídia bruta para a nuvem.
       </p>
-      <div class="cta-row">
-        <a id="hero-download-btn" class="btn btn-gold" href="https://github.com/gabrieltulioBR/premiere-hub/releases/latest" target="_blank" rel="noopener">
-          ⬇ Baixar Grátis
-        </a>
-        <a class="btn btn-glass" href="#planos">
-          Ver Planos ↓
-        </a>
-      </div>
-      <div class="meta-line" id="hero-meta">Windows 10/11 · Adobe Premiere Pro CEP · Engine Local + 12 MCP Tools</div>
 
-      <!-- Showcase 16:9 responsivo: pronto para trocar por vídeo/GIF v2.0 da timeline -->
-      <div class="video-shell" id="demo-showcase">
-        <div class="video-frame">
-          <span class="video-badge">● Demo na timeline · 16:9</span>
-          <video controls preload="metadata" playsinline poster="./media/premiere-hub-poster.jpg">
-            <source src="./media/premiere-hub-lancamento.mp4" type="video/mp4" />
-            <source src="./media/premiere-hub-teaser.mp4" type="video/mp4" />
-            Seu navegador não suporta reprodução de vídeo HTML5.
-          </video>
+      <div class="split-2">
+        <div class="sheet">
+          <div class="sheet-head">
+            <span class="sheet-title-wrap">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M9 10v.01"/><path d="M15 10v.01"/><path d="M9.5 14.5c1.4 1 3.6 1 5 0"/></svg>
+              <h3 class="sheet-title">Muca no canto do painel</h3>
+            </span>
+            <span class="inline-tag">Edição Premiere</span>
+          </div>
+          <p>
+            Focado 100% em edição: aciona apenas ferramentas fechadas da Engine e pede confirmação antes de alterar a sequência. Roda offline (0 tokens) ou com IA na nuvem/BYOK.
+          </p>
+          <ul class="cmd-list">
+            <li><span class="cmd-quote">"cortar silêncios"</span><span class="cmd-target">detect_silences_plan</span></li>
+            <li><span class="cmd-quote">"planejar auto-zoom"</span><span class="cmd-target">plan_autozoom</span></li>
+            <li><span class="cmd-quote">"gerar legendas"</span><span class="cmd-target">generate_captions</span></li>
+            <li><span class="cmd-quote">"nivelar áudio em -16 LUFS"</span><span class="cmd-target">level_sequence_audio</span></li>
+          </ul>
+          <div class="state-row" aria-label="Estados do widget Muca">
+            <span class="state-chip">Pronto</span>
+            <span class="state-chip">Executando</span>
+            <span class="state-chip">Concluído</span>
+            <span class="state-chip">Fallback Local</span>
+          </div>
         </div>
-        <div class="video-caption">
-          <span>Veja o Premiere Hub rodando ao vivo dentro do Adobe Premiere Pro — corte, zoom, legendas e áudio sem sair do projeto.</span>
-          <a href="#planos" style="color: var(--gold); font-weight: 600;">Comparar planos ↓</a>
+
+        <div class="sheet">
+          <div class="sheet-head">
+            <span class="sheet-title-wrap">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+              <h3 class="sheet-title">MCP Server nativo (12 tools)</h3>
+            </span>
+            <span class="inline-tag inline-tag-yellow">Grátis sempre</span>
+          </div>
+          <p>
+            Use o botão <strong>Copiar config MCP</strong> dentro do plugin para conectar Claude Desktop, Claude Code, GPT, Grok ou Ollama. Escuta somente em <code>127.0.0.1</code> com Bearer token.
+          </p>
+          <div class="code-box">
+            <div class="code-head">
+              <span>claude_desktop_config.json</span>
+              <button type="button" class="copy-btn" onclick="copyText('mcp-snippet-code', this)">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <span>Copiar</span>
+              </button>
+            </div>
+            <pre class="code-pre" id="mcp-snippet-code">{
+  "mcpServers": {
+    "premiere-hub": {
+      "command": "npx",
+      "args": ["-y", "mcp-remote", "http://127.0.0.1:47821/mcp",
+        "--header", "Authorization:${AUTH_HEADER}"],
+      "env": { "AUTH_HEADER": "Bearer &lt;TOKEN_LOCAL&gt;" }
+    }
+  }
+}</pre>
+          </div>
+        </div>
+      </div>
+
+      <!-- 12 FERRAMENTAS REAIS (LISTA ESCANEÁVEL) -->
+      <div class="tools-ledger" id="ferramentas">
+        <div class="tools-ledger-head">
+          <span>12 ferramentas disponíveis na Engine e no MCP</span>
+          <span class="font-mono" style="font-size: 0.74rem; color: var(--text-soft);">http://127.0.0.1:47821/mcp</span>
+        </div>
+        <div class="tools-ledger-grid">
+          <div class="tool-row">
+            <div class="tool-row-top">
+              <span class="tool-name-wrap">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/><line x1="8.12" y1="8.12" x2="12" y2="12"/></svg>
+                <span class="tool-id">detect_silences_plan</span>
+              </span>
+              <span class="tool-tier">Base</span>
+            </div>
+            <p class="tool-desc">Corte de silêncios com waveform real, grade de frames e cópia segura.</p>
+          </div>
+          <div class="tool-row">
+            <div class="tool-row-top">
+              <span class="tool-name-wrap">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+                <span class="tool-id">search_local_packs</span>
+              </span>
+              <span class="tool-tier">Base</span>
+            </div>
+            <p class="tool-desc">Busca rápida nas pastas locais indexadas de SFX, músicas e overlays.</p>
+          </div>
+          <div class="tool-row">
+            <div class="tool-row-top">
+              <span class="tool-name-wrap">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+                <span class="tool-id">add_marker</span>
+              </span>
+              <span class="tool-tier">Base</span>
+            </div>
+            <p class="tool-desc">Adiciona marcador nomeado no playhead com confirmação no painel.</p>
+          </div>
+          <div class="tool-row">
+            <div class="tool-row-top">
+              <span class="tool-name-wrap">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10"/><path d="M7 12h6"/></svg>
+                <span class="tool-id">get_active_sequence</span>
+              </span>
+              <span class="tool-tier">Base</span>
+            </div>
+            <p class="tool-desc">Lê nome, resolução, FPS e orientação (16:9 / 9:16) da sequência ativa.</p>
+          </div>
+          <div class="tool-row">
+            <div class="tool-row-top">
+              <span class="tool-name-wrap">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+                <span class="tool-id">get_sequence_video_layout</span>
+              </span>
+              <span class="tool-tier">Base</span>
+            </div>
+            <p class="tool-desc">Lista clipes de vídeo de uma trilha com início, fim e arquivo.</p>
+          </div>
+          <div class="tool-row">
+            <div class="tool-row-top">
+              <span class="tool-name-wrap">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+                <span class="tool-id">plan_autozoom</span>
+              </span>
+              <span class="tool-tier">Starter</span>
+            </div>
+            <p class="tool-desc">Planeja zooms (Suave, Punch-In, Shorts) em cortes e pausas na Camada de Ajuste.</p>
+          </div>
+          <div class="tool-row">
+            <div class="tool-row-top">
+              <span class="tool-name-wrap">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M7 13h4"/><path d="M13 13h4"/><path d="M7 16h10"/></svg>
+                <span class="tool-id">generate_captions</span>
+              </span>
+              <span class="tool-tier">Starter</span>
+            </div>
+            <p class="tool-desc">Transcreve com Whisper offline para SRT nativo (C1) ou overlays (V2).</p>
+          </div>
+          <div class="tool-row">
+            <div class="tool-row-top">
+              <span class="tool-name-wrap">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/></svg>
+                <span class="tool-id">level_sequence_audio</span>
+              </span>
+              <span class="tool-tier">Starter</span>
+            </div>
+            <p class="tool-desc">Nivelador FFmpeg em 4 passadas (-16/-14 LUFS) com limiter -1 dBTP.</p>
+          </div>
+          <div class="tool-row">
+            <div class="tool-row-top">
+              <span class="tool-name-wrap">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
+                <span class="tool-id">detect_fillers</span>
+              </span>
+              <span class="tool-tier is-pro">Pro</span>
+            </div>
+            <p class="tool-desc">Detecta vícios PT-BR ("é...", "tipo", "né", "hã") e repetições para revisão.</p>
+          </div>
+          <div class="tool-row">
+            <div class="tool-row-top">
+              <span class="tool-name-wrap">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M10 4v16"/><path d="M16 4v16"/></svg>
+                <span class="tool-id">detect_scenes</span>
+              </span>
+              <span class="tool-tier is-pro">Pro</span>
+            </div>
+            <p class="tool-desc">Detecta mudanças de cena via FFmpeg com sensibilidade ajustável.</p>
+          </div>
+          <div class="tool-row">
+            <div class="tool-row-top">
+              <span class="tool-name-wrap">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+                <span class="tool-id">generate_chapters</span>
+              </span>
+              <span class="tool-tier is-pro">Pro</span>
+            </div>
+            <p class="tool-desc">Gera timestamps de capítulos YouTube e marca automaticamente na timeline.</p>
+          </div>
+          <div class="tool-row">
+            <div class="tool-row-top">
+              <span class="tool-name-wrap">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+                <span class="tool-id">build_youtube_meta</span>
+              </span>
+              <span class="tool-tier is-pro">Pro</span>
+            </div>
+            <p class="tool-desc">Monta título, descrição e tags offline a partir dos capítulos.</p>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- 2. MUCA NO CANTINHO + MCP EM 1 CLIQUE -->
-    <section id="muca-mcp">
-      <div class="section-head">
-        <span class="section-kicker">Novo na v2.0</span>
-        <h2>Muca no cantinho + MCP em 1 clique</h2>
-        <p>Escolha como prefere acelerar sua edição: peça direto no cantinho do Premiere ou plugue a IA que você já assina no servidor MCP local.</p>
-      </div>
-
-      <div class="grid-2" style="margin-bottom: 26px;">
-        <article class="mode-card mode-highlight">
-          <div class="mode-head">
-            <div class="muca-orb" aria-hidden="true">
-              <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
-                <circle cx="8.5" cy="10" r="1.8" fill="#141100"/>
-                <circle cx="15.5" cy="10" r="1.8" fill="#141100"/>
-                <path d="M8 14.5c1.1 1.7 2.5 2.3 4 2.3s2.9-.6 4-2.3" stroke="#141100" stroke-width="1.9" stroke-linecap="round"/>
-              </svg>
-            </div>
-            <div>
-              <span class="card-tag" style="margin-bottom: 4px;">Agente no Painel</span>
-              <h3 style="margin: 0; font-size: 1.2rem;">Muca Integrado</h3>
-            </div>
-          </div>
-          <p style="color: var(--muted); font-size: 0.94rem;">
-            Um assistente focado 100% em edição no Premiere Pro — sem papo genérico de chatbot. Você escreve o que precisa em português e ele aciona as ferramentas da sua timeline com segurança e revisão antes de cortar.
-          </p>
-          <ul class="mode-list">
-            <li>Fala a língua do editor: "corta os silêncios", "planeja auto-zoom", "nivela o áudio em -16 LUFS"</li>
-            <li>Funciona offline no modo Local (0 tokens) ou com IA na nuvem (Starter/Pro ou sua própria chave BYOK)</li>
-            <li>Estados claros no cantinho do painel: pronto, executando, concluído ou aviso de cota</li>
-          </ul>
-        </article>
-
-        <article class="mode-card">
-          <div class="mode-head">
-            <div class="mcp-orb" aria-hidden="true">MCP</div>
-            <div>
-              <span class="card-tag tag-starter" style="margin-bottom: 4px;">12 Ferramentas · Loopback Seguro</span>
-              <h3 style="margin: 0; font-size: 1.2rem;">MCP Server em 1 Clique</h3>
-            </div>
-          </div>
-          <p style="color: var(--muted); font-size: 0.94rem;">
-            Clique em <strong>Copiar config MCP</strong> dentro do plugin e conecte o Premiere Hub direto no <strong>Claude Desktop, Claude Code, GPT, Grok ou Ollama</strong> local com custo zero — sempre liberado até no plano Grátis.
-          </p>
-          <div class="mcp-snippet" aria-label="Exemplo de configuração MCP">
-            { <span class="k">"mcpServers"</span>: { <span class="k">"premiere-hub"</span>: { <span class="k">"command"</span>: <span class="s">"npx"</span>, <span class="k">"args"</span>: [<span class="s">"-y"</span>, <span class="s">"mcp-remote"</span>, <span class="s">"http://127.0.0.1:47821/mcp"</span>] } } }
-          </div>
-          <ul class="mode-list">
-            <li>12 tools fechadas expostas só em <code>127.0.0.1</code> com token Bearer local</li>
-            <li>Nenhuma mídia pesada sai do seu PC — FFmpeg e Whisper rodam localmente</li>
-          </ul>
-        </article>
-      </div>
-
-      <!-- Grid das 9 ferramentas reais da v2.0 -->
-      <div id="ferramentas" style="padding-top: 20px;">
-        <div class="section-head">
-          <span class="section-kicker">Ferramentas da v2.0</span>
-          <h2>O que o Premiere Hub faz por você na timeline</h2>
-          <p>Ferramentas construídas de editor para editor sobre FFmpeg, Whisper.cpp e ExtendScript — acionáveis por botão, pelo Muca ou via MCP.</p>
-        </div>
-
-        <div class="grid-3">
-          <article class="card">
-            <span class="card-tag tag-free">Base · Grátis</span>
-            <h3>Corte de Silêncios (Auto-Cut)</h3>
-            <p>Analisa o áudio da sequência com waveform real, alinha cortes à grade de frames e aplica sempre em cópia segura da sequência.</p>
-          </article>
-          <article class="card">
-            <span class="card-tag tag-starter">Starter</span>
-            <h3>Auto-Zoom</h3>
-            <p>Planeja zooms dinâmicos (Suave, Punch-In ou Shorts) em cortes e pausas, com revisão por movimento e Camada de Ajuste.</p>
-          </article>
-          <article class="card">
-            <span class="card-tag tag-starter">Starter</span>
-            <h3>Legendas Automáticas</h3>
-            <p>Transcreve offline com Whisper.cpp, permite corrigir texto sem retranscrever e entrega SRT editável (C1) ou overlays animados (V2).</p>
-          </article>
-          <article class="card">
-            <span class="card-tag tag-starter">Starter</span>
-            <h3>Nivelador de Áudio</h3>
-            <p>Pipeline FFmpeg de 4 passadas para voz pro em -16/-14 LUFS com limiter -1 dBTP e leitura real de antes e depois.</p>
-          </article>
-          <article class="card">
-            <span class="card-tag">Pro</span>
-            <h3>Remoção de Vícios PT-BR</h3>
-            <p>Detecta automaticamente hesitações ("é...", "tipo", "né", "hã") e repetições na fala em português para revisar antes de cortar.</p>
-          </article>
-          <article class="card">
-            <span class="card-tag">Pro</span>
-            <h3>Detecção de Cenas (FFmpeg)</h3>
-            <p>Identifica mudanças de plano na trilha de vídeo com sensibilidade ajustável e cria marcadores limpos sem alterar sua edição.</p>
-          </article>
-          <article class="card">
-            <span class="card-tag">Pro</span>
-            <h3>Capítulos &amp; Metadados YouTube</h3>
-            <p>Gera capítulos com timestamps, marcadores na timeline e pacote completo de título, descrição e tags pronto para publicar.</p>
-          </article>
-          <article class="card">
-            <span class="card-tag tag-free">Base · Grátis</span>
-            <h3>Busca em Packs Locais</h3>
-            <p>Indexa suas pastas de SFX, músicas e overlays com busca instantânea, favoritos, tags e arraste direto para a timeline.</p>
-          </article>
-          <article class="card">
-            <span class="card-tag tag-free">Base · Grátis</span>
-            <h3>Marcadores na Timeline</h3>
-            <p>Adiciona marcadores nomeados no playhead e lê resumo/layout da sequência ativa direto pelo Muca ou por clientes MCP.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- 3. PLANOS (#planos) -->
-    <section id="planos">
-      <div class="section-head">
-        <span class="section-kicker">Planos &amp; Upgrade</span>
-        <h2>Comece grátis. Evolua quando o ritmo pedir.</h2>
-        <p>Use o MCP Server e sua própria chave de IA de graça para sempre, ou libere a cota pronta do Muca + ferramentas avançadas sem configurar nenhuma API.</p>
-      </div>
+    <!-- PLANOS (#planos) + TABELA COMPARATIVA -->
+    <section class="section" id="planos">
+      <h2 class="section-title">Planos</h2>
+      <p class="section-sub">
+        MCP Server e chave própria (BYOK / Ollama) continuam liberados no plano Grátis. Os planos pagos incluem cota pronta do Muca sem configurar nenhuma API.
+      </p>
 
       <div class="plans-grid">
         <!-- GRÁTIS -->
         <article class="plan-card">
           <div>
-            <span class="card-tag tag-free" style="margin-bottom: 10px;">Para sempre</span>
-            <div class="plan-name">Grátis</div>
+            <div class="plan-head">
+              <h3 class="plan-name">Grátis</h3>
+              <span class="inline-tag">Para sempre</span>
+            </div>
             <div class="plan-price">
-              <span class="amount">R$ 0</span>
-              <span class="period">/ para sempre</span>
+              <span class="plan-amount">R$ 0</span>
+              <span class="plan-period">/ mês</span>
             </div>
           </div>
-          <p class="plan-desc">Ideal para testar na sua timeline real ou conectar sua própria IA via MCP/BYOK.</p>
+          <p class="plan-desc">Trial de 7 dias para testar tudo na timeline + uso contínuo via MCP ou BYOK.</p>
           <ul class="plan-features">
-            <li>Trial de 7 dias com <strong>15 ações no Muca</strong> + missões bônus</li>
-            <li><strong>MCP Server completo (12 tools)</strong> + Chave própria / Ollama liberados</li>
-            <li>Ferramentas base: <strong>Corte de silêncios</strong>, <strong>Packs locais</strong> e <strong>Marcadores</strong></li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+              <span>Trial de 7 dias: <strong>15 ações no Muca</strong> + missões bônus</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+              <span><strong>MCP Server (12 tools)</strong> e chave própria / Ollama liberados</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+              <span>Ferramentas base: Corte de silêncios, Packs e Marcadores</span>
+            </li>
           </ul>
-          <a id="free-plan-download-btn" class="btn btn-glass plan-cta" href="https://github.com/gabrieltulioBR/premiere-hub/releases/latest" target="_blank" rel="noopener">
-            ⬇ Baixar Grátis
+          <a id="free-plan-download-btn" class="btn plan-cta" href="https://github.com/gabrieltulioBR/premiere-hub/releases/latest" target="_blank" rel="noopener">
+            Baixar Grátis
           </a>
         </article>
 
         <!-- STARTER -->
         <article class="plan-card">
           <div>
-            <span class="card-tag tag-starter" style="margin-bottom: 10px;">Editores diários</span>
-            <div class="plan-name">Starter</div>
+            <div class="plan-head">
+              <h3 class="plan-name">Starter</h3>
+              <span class="inline-tag">Uso semanal</span>
+            </div>
             <div class="plan-price">
-              <span class="amount">R$ 19,90</span>
-              <span class="period">/ mês</span>
+              <span class="plan-amount">R$ 19,90</span>
+              <span class="plan-period">/ mês</span>
             </div>
           </div>
-          <p class="plan-desc">Para quem edita vídeos toda semana e quer agilidade sem configurar API externa.</p>
+          <p class="plan-desc">Cota mensal pronta no Muca + automação de zoom, legendas e voz.</p>
           <ul class="plan-features">
-            <li><strong>200 ações/mês no Muca</strong> (pronto para usar, sem configurar API)</li>
-            <li>Tudo do Grátis + <strong>Auto-Zoom</strong>, <strong>Legendas Automáticas</strong> e <strong>Nivelador de Áudio</strong></li>
-            <li>Indique e Ganhe: <strong>+80 ações bônus</strong> por amigo assinante</li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+              <span><strong>200 ações/mês no Muca</strong> sem configurar API externa</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+              <span>Tudo do Grátis + Auto-Zoom, Legendas e Nivelador LUFS</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+              <span>Indique e ganhe: <strong>+80 ações</strong> por amigo assinante</span>
+            </li>
           </ul>
-          <button type="button" class="btn btn-glass plan-cta" data-checkout-plan="starter">
+          <button type="button" class="btn plan-cta" data-checkout-plan="starter">
             Assinar Starter
           </button>
         </article>
 
         <!-- PRO -->
         <article class="plan-card plan-pro">
-          <span class="plan-ribbon">Mais Completo</span>
           <div>
-            <span class="card-tag" style="margin-bottom: 10px;">Alto volume &amp; YouTube</span>
-            <div class="plan-name">Pro</div>
+            <div class="plan-head">
+              <h3 class="plan-name">Pro</h3>
+              <span class="inline-tag inline-tag-yellow">Completo</span>
+            </div>
             <div class="plan-price">
-              <span class="amount">R$ 59,90</span>
-              <span class="period">/ mês</span>
+              <span class="plan-amount">R$ 59,90</span>
+              <span class="plan-period">/ mês</span>
             </div>
           </div>
-          <p class="plan-desc">Fluxo completo do corte bruto até os capítulos e metadados prontos para publicar.</p>
+          <p class="plan-desc">Volume alto de edição com vícios PT-BR, detecção de cenas e pacote YouTube.</p>
           <ul class="plan-features">
-            <li><strong>800 ações/mês no Muca</strong> com prioridade</li>
-            <li>Tudo do Starter + <strong>Remoção de Vícios PT-BR</strong>, <strong>Detecção de Cenas (FFmpeg)</strong> e <strong>Pack YouTube</strong> (Capítulos + Título/Descrição/Tags)</li>
-            <li>Indique e Ganhe: <strong>+100 ações bônus</strong> por amigo assinante</li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+              <span><strong>800 ações/mês no Muca</strong> com prioridade no proxy</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+              <span>Tudo do Starter + Vícios PT-BR, Cenas e Capítulos/YouTube</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+              <span>Indique e ganhe: <strong>+100 ações</strong> por amigo assinante</span>
+            </li>
           </ul>
-          <button type="button" class="btn btn-gold plan-cta" data-checkout-plan="pro">
+          <button type="button" class="btn btn-yellow plan-cta" data-checkout-plan="pro">
             Assinar Pro
           </button>
         </article>
       </div>
-    </section>
 
-    <!-- 4. FAIXA MISSÕES + INDIQUE E GANHE -->
-    <section id="recompensas" style="padding-top: 12px;">
-      <div class="grid-2">
-        <article class="perk-card">
-          <span class="card-tag tag-free" style="margin-bottom: 2px;">Trial Turbinado</span>
-          <h3>Missões rápidas no painel</h3>
-          <p style="color: var(--muted); font-size: 0.93rem;">
-            No trial grátis você começa com 15 ações no Muca e pode destravar mais <strong>+20 ações extras</strong> direto no modal <em>Conta &amp; Licença</em> completando missões simples dentro do Premiere Hub.
-          </p>
-          <div class="perk-pills">
-            <span class="perk-pill">+5 Verificar e-mail</span>
-            <span class="perk-pill">+5 1ª ferramenta</span>
-            <span class="perk-pill">+10 1ª indicação</span>
-          </div>
-        </article>
-
-        <article class="perk-card">
-          <span class="card-tag" style="margin-bottom: 2px;">Indique e Ganhe</span>
-          <h3>Compartilhe seu código e ganhe ações</h3>
-          <p style="color: var(--muted); font-size: 0.93rem;">
-            Cada editor recebe um código único (ex.: <code>PH-XXXXXX</code>) no plugin. Seu amigo ganha desconto ao assinar e sua conta recebe ações bônus automaticamente assim que o pagamento confirma.
-          </p>
-          <div class="perk-pills">
-            <span class="perk-pill">Starter: +80 ações/amigo</span>
-            <span class="perk-pill">Pro: +100 ações/amigo</span>
-          </div>
-        </article>
+      <!-- TABELA COMPARATIVA ENXUTA -->
+      <div class="table-wrap">
+        <table class="compare-table" aria-label="Comparação rápida entre planos">
+          <thead>
+            <tr>
+              <th>Recurso</th>
+              <th>Grátis</th>
+              <th>Starter</th>
+              <th class="col-pro">Pro</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Ações no Muca (proxy pronto)</td>
+              <td>15 (trial 7d)</td>
+              <td>200 / mês</td>
+              <td class="cell-accent">800 / mês</td>
+            </tr>
+            <tr>
+              <td>MCP Server (12 tools) + BYOK / Ollama</td>
+              <td class="cell-yes">✓</td>
+              <td class="cell-yes">✓</td>
+              <td class="cell-accent">✓</td>
+            </tr>
+            <tr>
+              <td>Auto-Cut, Packs locais e Marcadores</td>
+              <td class="cell-yes">✓</td>
+              <td class="cell-yes">✓</td>
+              <td class="cell-accent">✓</td>
+            </tr>
+            <tr>
+              <td>Auto-Zoom, Legendas IA e Nivelador LUFS</td>
+              <td>Trial / BYOK</td>
+              <td class="cell-yes">✓</td>
+              <td class="cell-accent">✓</td>
+            </tr>
+            <tr>
+              <td>Vícios PT-BR, Cenas FFmpeg e Pack YouTube</td>
+              <td>Trial / BYOK</td>
+              <td class="cell-no">—</td>
+              <td class="cell-accent">✓</td>
+            </tr>
+            <tr>
+              <td>Bônus por indicação paga</td>
+              <td>+10 (missão)</td>
+              <td>+80 ações</td>
+              <td class="cell-accent">+100 ações</td>
+            </tr>
+            <tr>
+              <td>Computadores por License Key</td>
+              <td class="cell-no">—</td>
+              <td>2 PCs</td>
+              <td class="cell-accent">2 PCs</td>
+            </tr>
+          </tbody>
+        </table>
       </div>
     </section>
 
-    <!-- 5. FAQ CURTO (<details>) -->
-    <section id="faq">
-      <div class="section-head">
-        <span class="section-kicker">Dúvidas Frequentes</span>
-        <h2>Perguntas rápidas antes de baixar</h2>
+    <!-- MISSÕES + INDIQUE E GANHE -->
+    <section class="section" id="recompensas">
+      <div class="perks-strip">
+        <div class="sheet">
+          <div class="sheet-head">
+            <span class="sheet-title-wrap">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+              <h3 class="sheet-title">Missões no trial grátis</h3>
+            </span>
+          </div>
+          <p>Complete até 3 ações rápidas no modal Conta &amp; Licença para somar +20 ações extras no seu período de teste.</p>
+          <div class="perk-metrics">
+            <span>+5 Verificar e-mail</span>
+            <span>+5 1ª ferramenta</span>
+            <span>+10 1ª indicação</span>
+          </div>
+        </div>
+        <div class="sheet">
+          <div class="sheet-head">
+            <span class="sheet-title-wrap">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg>
+              <h3 class="sheet-title">Indique e ganhe</h3>
+            </span>
+          </div>
+          <p>Todo editor recebe um código único <code>PH-XXXXXX</code> no painel. Quando um amigo assina usando seu código, o bônus entra automaticamente na sua conta.</p>
+          <div class="perk-metrics">
+            <span>Starter: +80 ações</span>
+            <span>Pro: +100 ações</span>
+          </div>
+        </div>
       </div>
+    </section>
+
+    <!-- DOWNLOAD OFICIAL + INSTALAÇÃO -->
+    <section class="section" id="download">
+      <h2 class="section-title">Download e instalação</h2>
+      <p class="section-sub">
+        O link consulta automaticamente o manifesto oficial (Cloudflare Worker → GitHub Pages → GitHub Releases) com checksum SHA-256.
+      </p>
+
+      <div class="download-grid">
+        <div class="sheet">
+          <div class="sheet-head">
+            <h3 class="sheet-title" id="dl-title">Premiere Hub</h3>
+            <span class="inline-tag inline-tag-yellow" id="dl-badge">Versão oficial</span>
+          </div>
+          <p id="dl-subtitle">Pacote completo da extensão CEP + Engine local + instalador automatizado para Windows.</p>
+          <div class="release-notes" id="dl-notes">Buscando notas da versão mais recente...</div>
+          <div class="hero-actions" style="margin-bottom: 0;">
+            <a id="dl-primary-btn" class="btn btn-yellow" href="https://github.com/gabrieltulioBR/premiere-hub/releases/latest" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+              <span>Baixar ZIP Oficial</span>
+            </a>
+            <a class="btn" href="https://github.com/gabrieltulioBR/premiere-hub/releases" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+              <span>GitHub Releases</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="sheet">
+          <div class="sheet-head">
+            <h3 class="sheet-title">Integridade SHA-256</h3>
+            <span class="inline-tag">Verificável</span>
+          </div>
+          <p>Confira o hash do pacote antes de instalar no Premiere Pro.</p>
+          <div class="inline-copy-row">
+            <span id="dl-sha">Consultando...</span>
+            <button type="button" class="copy-btn" onclick="copyText('dl-sha', this)">Copiar</button>
+          </div>
+          <p style="margin-top: 12px; margin-bottom: 0; font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; color: var(--text-soft);" id="dl-source">
+            Fonte: verificando...
+          </p>
+        </div>
+      </div>
+
+      <div class="steps-grid" id="instalacao">
+        <div class="sheet step-box">
+          <span class="step-num">01</span>
+          <h3>Baixe e extraia o ZIP</h3>
+          <p>Extraia o pacote em uma pasta temporária no Windows.</p>
+        </div>
+        <div class="sheet step-box">
+          <span class="step-num">02</span>
+          <h3>Instale na pasta CEP</h3>
+          <p>Rode <code>INSTALL.ps1</code> (com backup automático) ou copie <code>PremiereHub</code> para:</p>
+          <div class="inline-copy-row">
+            <span id="cep-path">%APPDATA%\Adobe\CEP\extensions\PremiereHub</span>
+            <button type="button" class="copy-btn" onclick="copyText('cep-path', this)">Copiar</button>
+          </div>
+        </div>
+        <div class="sheet step-box">
+          <span class="step-num">03</span>
+          <h3>Abra no Premiere Pro</h3>
+          <p>Acesse <strong>Janela → Extensões → Premiere Hub</strong>. A Engine local sobe automaticamente.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="faq">
+      <h2 class="section-title">Perguntas frequentes</h2>
+      <p class="section-sub">Respostas diretas sobre API, ativação, compatibilidade e período de teste.</p>
+
       <div class="faq-list">
         <details class="faq-item" open>
           <summary>Preciso pagar API da OpenAI/Claude separada?</summary>
-          <p>
-            Não nos planos <strong>Starter</strong> e <strong>Pro</strong> — suas ações mensais do Muca já vêm prontas para usar sem criar conta em provedor de IA. No plano <strong>Grátis</strong>, além do trial de 7 dias, você pode conectar seu próprio Claude, GPT, Grok ou Ollama local via MCP ou chave própria (BYOK) sem custo extra no Premiere Hub.
-          </p>
+          <p>Não nos planos Starter e Pro — as ações do Muca já vêm prontas. No Grátis, além do trial de 7 dias, você pode conectar seu próprio Claude, GPT, Grok ou Ollama via MCP ou BYOK sem custo no Premiere Hub.</p>
         </details>
         <details class="faq-item">
           <summary>Como ativo minha licença depois de comprar?</summary>
-          <p>
-            Assim que o pagamento for confirmado, você recebe sua <strong>License Key</strong> (no formato <code>PH-XXXX-XXXX-XXXX</code>) por e-mail. Basta abrir o modal <strong>Conta &amp; Licença</strong> no topo do Premiere Hub, colar a chave e clicar em <em>Ativar chave</em>.
-          </p>
+          <p>Você recebe a License Key (<code>PH-XXXX-XXXX-XXXX</code>) por e-mail. Abra o botão de plano no topo do Premiere Hub, cole a chave em Conta &amp; Licença e clique em Ativar chave.</p>
         </details>
         <details class="faq-item">
           <summary>Funciona em qual versão do Premiere Pro?</summary>
-          <p>
-            Funciona no <strong>Windows 10/11</strong> em versões do <strong>Adobe Premiere Pro</strong> com suporte a extensões CEP (2024, 2025 e superiores), com a Engine local rodando em loopback (<code>127.0.0.1</code>) para máxima velocidade.
-          </p>
+          <p>Windows 10/11 com Adobe Premiere Pro compatível com extensões CEP (2024, 2025 e superiores). O processamento de mídia roda localmente pela Engine em 127.0.0.1.</p>
         </details>
         <details class="faq-item">
           <summary>Posso testar antes de pagar?</summary>
-          <p>
-            Sim! Baixe a versão gratuita agora mesmo: você tem <strong>7 dias de trial com 15 ações no Muca</strong> + missões extras (+20 ações), além das ferramentas base e do MCP Server liberados para sempre.
-          </p>
+          <p>Sim. A versão gratuita inclui trial de 7 dias com 15 ações no Muca (+20 via missões), além de MCP Server e ferramentas base liberados para sempre.</p>
         </details>
-      </div>
-    </section>
-
-    <!-- DOWNLOAD OFICIAL -->
-    <section id="download">
-      <div class="section-head">
-        <span class="section-kicker">Download Oficial</span>
-        <h2>Baixe a versão mais recente</h2>
-        <p>O botão abaixo consulta automaticamente o servidor de atualizações (Cloudflare Worker → GitHub Pages → GitHub Releases) para entregar sempre o pacote oficial mais novo.</p>
-      </div>
-
-      <div class="download-panel">
-        <div>
-          <span class="card-tag" id="dl-badge">Versão oficial</span>
-          <h3 style="font-size: 1.5rem; margin-bottom: 8px;" id="dl-title">Premiere Hub</h3>
-          <p style="color: var(--muted); font-size: 0.95rem;" id="dl-subtitle">
-            Pacote completo da extensão CEP + Engine local + instalador automatizado para Windows.
-          </p>
-          <div class="release-notes" id="dl-notes">
-            Buscando notas da versão mais recente...
-          </div>
-          <div style="margin-top: 18px; display: flex; gap: 12px; flex-wrap: wrap;">
-            <a id="dl-primary-btn" class="btn btn-gold" href="https://github.com/gabrieltulioBR/premiere-hub/releases/latest" target="_blank" rel="noopener">
-              ⬇ Baixar ZIP Oficial
-            </a>
-            <a class="btn btn-glass" href="https://github.com/gabrieltulioBR/premiere-hub/releases" target="_blank" rel="noopener">
-              Histórico de Versões
-            </a>
-          </div>
-        </div>
-        <div class="card" style="margin: 0; background: rgba(7, 9, 15, 0.65);">
-          <span class="card-tag">Verificação &amp; Integridade</span>
-          <h3>Transparência total</h3>
-          <p style="margin-bottom: 10px;">
-            Todo pacote publicado acompanha hash criptográfico <strong>SHA-256</strong> e notificações de atualização em tempo real direto no painel.
-          </p>
-          <div style="font-size: 12px; color: var(--muted);">SHA-256 do pacote atual:</div>
-          <div class="code-copy">
-            <span id="dl-sha" style="word-break: break-all;">Consultando...</span>
-            <button class="copy-btn" type="button" onclick="copyText('dl-sha', this)">Copiar</button>
-          </div>
-          <div style="font-size: 12px; color: var(--muted); margin-top: 12px;" id="dl-source">
-            Fonte: verificando...
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- INSTALAÇÃO -->
-    <section id="instalacao">
-      <div class="section-head">
-        <span class="section-kicker">Guia Rápido</span>
-        <h2>Como instalar no Adobe Premiere Pro</h2>
-        <p>Em menos de 2 minutos o painel já aparece dentro do Premiere Pro, pronto para uso.</p>
-      </div>
-      <div class="steps">
-        <div class="card">
-          <div class="step-num">1</div>
-          <h3>Baixe e extraia o ZIP</h3>
-          <p>Clique em <strong>Baixar ZIP Oficial</strong> acima e extraia o conteúdo para uma pasta temporária no seu computador.</p>
-        </div>
-        <div class="card">
-          <div class="step-num">2</div>
-          <h3>Coloque na pasta de extensões</h3>
-          <p>Rode o instalador <code>INSTALL.ps1</code> incluso no pacote ou copie a pasta <code>PremiereHub</code> para o diretório CEP do Adobe:</p>
-          <div class="code-copy">
-            <span id="cep-path">%APPDATA%\Adobe\CEP\extensions\PremiereHub</span>
-            <button class="copy-btn" type="button" onclick="copyText('cep-path', this)">Copiar</button>
-          </div>
-        </div>
-        <div class="card">
-          <div class="step-num">3</div>
-          <h3>Abra no Premiere Pro</h3>
-          <p>Reinicie o Premiere Pro e acesse <strong>Janela → Extensões → Premiere Hub</strong>. A Engine local inicia automaticamente quando necessária.</p>
-        </div>
       </div>
     </section>
   </main>
@@ -1258,54 +1539,48 @@
   <footer>
     <div class="container footer-inner">
       <div>
-        <strong>Gabriel Túlio — Premiere Hub</strong>
-        <p class="disclaimer">
-          Adobe® e Adobe Premiere Pro® são marcas registradas da Adobe Inc. O Premiere Hub é um projeto independente criado por Gabriel Túlio.
+        <strong style="color: var(--text);">© 2026 Tuio · Premiere Hub</strong>
+        <p style="margin-top: 4px; max-width: 600px; font-size: 0.78rem; color: var(--text-muted);">
+          Adobe e Adobe Premiere Pro são marcas registradas da Adobe Inc. Projeto independente criado por Gabriel Túlio.
         </p>
       </div>
-      <div style="display: flex; gap: 14px; flex-wrap: wrap;">
-        <a href="../" style="color: var(--text); font-weight: 600;">← Portfólio Principal</a>
+      <div class="footer-links">
+        <a href="../">← Tuio.mp4</a>
         <a href="#planos">Planos</a>
-        <a href="https://github.com/gabrieltulioBR/premiere-hub" target="_blank" rel="noopener">GitHub do Projeto</a>
-        <a href="https://github.com/gabrieltulioBR/premiere-hub/issues" target="_blank" rel="noopener">Reportar Bug / Sugerir</a>
+        <a href="https://github.com/gabrieltulioBR/premiere-hub" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+          <span>GitHub</span>
+        </a>
+        <a href="https://github.com/gabrieltulioBR/premiere-hub/issues" target="_blank" rel="noopener">Issues</a>
       </div>
     </div>
   </footer>
 
-  <!-- MODAL DE CHECKOUT EM BREVE (quando CHECKOUT_CONFIG.starterUrl / proUrl estiverem vazios) -->
-  <div class="checkout-backdrop" id="checkoutModal" role="dialog" aria-modal="true" aria-labelledby="checkoutModalTitle">
-    <div class="checkout-modal">
-      <div class="checkout-modal-head">
+  <!-- MODAL DE CHECKOUT -->
+  <div class="modal-scrim" id="checkoutModal" role="dialog" aria-modal="true" aria-labelledby="checkoutModalTitle">
+    <div class="modal-box">
+      <div class="modal-head">
         <div>
-          <span class="card-tag" id="checkoutModalBadge" style="margin-bottom: 6px;">Checkout em breve</span>
-          <h3 id="checkoutModalTitle" style="font-size: 1.22rem; line-height: 1.25;">Checkout abrindo em breve</h3>
+          <span class="inline-tag inline-tag-yellow" id="checkoutModalBadge">Assinatura</span>
+          <h3 class="modal-title" id="checkoutModalTitle">Checkout abrindo em breve</h3>
         </div>
-        <button type="button" class="checkout-close" id="checkoutModalClose" aria-label="Fechar aviso">✕</button>
+        <button type="button" class="modal-close" id="checkoutModalClose" aria-label="Fechar">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
       </div>
-      <p id="checkoutModalDesc" style="color: var(--muted); font-size: 0.93rem;">
+      <p style="font-size: 0.88rem; color: var(--text-soft);">
         Checkout abrindo em breve — fale em <strong id="checkoutEmailText" style="color: var(--text);">gabrieltulio3008@gmail.com</strong> ou baixe a versão grátis com 7 dias de trial agora.
       </p>
-      <div class="checkout-actions">
-        <button type="button" class="btn btn-glass" id="checkoutCopyEmailBtn">
+      <div class="modal-actions">
+        <button type="button" class="btn" id="checkoutCopyEmailBtn">
           Copiar e-mail (gabrieltulio3008@gmail.com)
         </button>
-        <a id="checkoutModalFreeBtn" class="btn btn-gold" href="https://github.com/gabrieltulioBR/premiere-hub/releases/latest" target="_blank" rel="noopener">
-          ⬇ Baixar Grátis (7 dias de trial)
+        <a id="checkoutModalFreeBtn" class="btn btn-yellow" href="https://github.com/gabrieltulioBR/premiere-hub/releases/latest" target="_blank" rel="noopener">
+          Baixar Grátis (7 dias de trial)
         </a>
       </div>
     </div>
   </div>
-
-  <!-- DYNAMIC PORTFOLIO CROSS-PROMO MINI-AD -->
-  <aside class="pf-mini-ad" id="pfMiniAd" aria-label="Portfólio Gabriel Túlio">
-    <div class="pf-mini-ad-head">
-      <span class="pf-mini-ad-tag"><span class="pf-mini-ad-dot"></span> Gabriel Túlio · Editor de Vídeo</span>
-      <button type="button" class="pf-mini-ad-close" id="pfMiniAdClose" aria-label="Fechar aviso">✕</button>
-    </div>
-    <div class="pf-mini-ad-title">Curtiu o Premiere Hub?</div>
-    <div class="pf-mini-ad-copy" id="pfMiniAdCopy">🎬 Veja meus trabalhos de edição, canais atendidos e bastidores no portfólio principal.</div>
-    <a class="pf-mini-ad-cta" href="../">Ver Portfólio e Orçar →</a>
-  </aside>
 
   <script>
     const CHECKOUT_CONFIG = {
@@ -1323,9 +1598,10 @@
     function copyRawText(text, btn) {
       function done() {
         if (!btn) return;
-        var old = btn.textContent;
-        btn.textContent = "Copiado!";
-        setTimeout(function () { btn.textContent = old; }, 1600);
+        var span = btn.querySelector("span") || btn;
+        var old = span.textContent;
+        span.textContent = "Copiado";
+        setTimeout(function () { span.textContent = old; }, 1600);
       }
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(text).then(done).catch(function () {});
@@ -1339,7 +1615,6 @@
       document.body.removeChild(ta);
     }
 
-    // ---- CHECKOUT CONFIGURÁVEL (#planos) ----
     (function initCheckoutButtons() {
       var modal = document.getElementById("checkoutModal");
       var closeBtn = document.getElementById("checkoutModalClose");
@@ -1348,8 +1623,8 @@
       var emailText = document.getElementById("checkoutEmailText");
       var copyEmailBtn = document.getElementById("checkoutCopyEmailBtn");
       var planLabels = {
-        starter: "Plano Starter — R$ 19,90/mês",
-        pro: "Plano Pro — R$ 59,90/mês"
+        starter: "Starter · R$ 19,90/mês",
+        pro: "Pro · R$ 59,90/mês"
       };
 
       if (emailText) emailText.textContent = CHECKOUT_CONFIG.contactEmail;
@@ -1389,7 +1664,6 @@
       });
     })();
 
-    // ---- DOWNLOAD DINÂMICO (Cloudflare Worker -> GitHub Pages -> GitHub Releases) ----
     (async function loadLatestRelease() {
       var sources = [
         { name: "Cloudflare Worker", url: "https://premiere-hub-updates.gabrieltuliobr.workers.dev/latest.json", kind: "manifest" },
@@ -1425,7 +1699,7 @@
       }
 
       if (!release) {
-        document.getElementById("hero-version").textContent = "Versão oficial no GitHub";
+        document.getElementById("hero-version").textContent = "GitHub Releases";
         document.getElementById("dl-notes").textContent = "Consulte as notas da versão diretamente na página de Releases do GitHub.";
         document.getElementById("dl-sha").textContent = "Disponível no SHA256SUMS.txt do Release";
         document.getElementById("dl-source").textContent = "Fonte: GitHub Releases";
@@ -1434,11 +1708,11 @@
 
       var verLabel = "v" + String(release.version).replace(/^v/i, "");
       document.getElementById("hero-version").textContent = verLabel;
-      document.getElementById("dl-badge").textContent = "Versão " + verLabel + " disponível";
+      document.getElementById("dl-badge").textContent = verLabel;
       document.getElementById("dl-title").textContent = "Premiere Hub " + verLabel;
-      document.getElementById("dl-notes").textContent = release.notes || "Melhorias de estabilidade, Muca, MCP e ferramentas IA offline.";
+      document.getElementById("dl-notes").textContent = release.notes || "Melhorias de estabilidade, Muca, MCP e ferramentas locais.";
       document.getElementById("dl-sha").textContent = release.sha256 || "Ver SHA256SUMS.txt no GitHub Releases";
-      document.getElementById("dl-source").textContent = "Fonte verificada: " + usedSource;
+      document.getElementById("dl-source").textContent = "Fonte: " + usedSource;
 
       var heroBtn = document.getElementById("hero-download-btn");
       var dlBtn = document.getElementById("dl-primary-btn");
@@ -1446,63 +1720,16 @@
       var modalFreeBtn = document.getElementById("checkoutModalFreeBtn");
       if (heroBtn) {
         heroBtn.href = release.zipUrl;
-        heroBtn.textContent = "⬇ Baixar Grátis (" + verLabel + ")";
+        var heroSpan = heroBtn.querySelector("span");
+        if (heroSpan) heroSpan.textContent = "Baixar Grátis (" + verLabel + ")";
       }
       if (dlBtn) {
         dlBtn.href = release.zipUrl;
-        dlBtn.textContent = "⬇ Baixar ZIP Oficial (" + verLabel + ")";
+        var dlSpan = dlBtn.querySelector("span");
+        if (dlSpan) dlSpan.textContent = "Baixar ZIP Oficial (" + verLabel + ")";
       }
       if (freeBtn) freeBtn.href = release.zipUrl;
       if (modalFreeBtn) modalFreeBtn.href = release.zipUrl;
-    })();
-
-    // ---- DYNAMIC PORTFOLIO CROSS-PROMO MINI-AD CYCLE ----
-    (function initPortfolioMiniAd() {
-      var ad = document.getElementById("pfMiniAd");
-      var closeBtn = document.getElementById("pfMiniAdClose");
-      var copyEl = document.getElementById("pfMiniAdCopy");
-      if (!ad) return;
-
-      var copies = [
-        "🎬 Veja meus trabalhos de edição, canais atendidos e bastidores no portfólio principal.",
-        "🔥 Edição dinâmica para YouTube, Reels e Shorts com ritmo de retenção.",
-        "⚡ Quer contratar edição para o seu canal? Peça um orçamento rápido no portfólio."
-      ];
-      var idx = 0;
-      setInterval(function () {
-        idx = (idx + 1) % copies.length;
-        if (copyEl) {
-          copyEl.style.opacity = "0";
-          setTimeout(function () {
-            copyEl.textContent = copies[idx];
-            copyEl.style.opacity = "1";
-          }, 260);
-        }
-      }, 4500);
-
-      var timer = null;
-      function showAfter(ms) {
-        clearTimeout(timer);
-        timer = setTimeout(function () {
-          ad.classList.add("show");
-          hideAfter(22000);
-        }, ms);
-      }
-      function hideAfter(ms) {
-        clearTimeout(timer);
-        timer = setTimeout(function () {
-          ad.classList.remove("show");
-          showAfter(50000);
-        }, ms);
-      }
-
-      showAfter(4000);
-      if (closeBtn) {
-        closeBtn.addEventListener("click", function () {
-          ad.classList.remove("show");
-          showAfter(120000);
-        });
-      }
     })();
   </script>
 </body>
