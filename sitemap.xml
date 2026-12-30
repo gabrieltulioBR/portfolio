@@ -8,4 +8,8 @@
     <loc>https://gabrieltuliobr.github.io/portfolio/premiere-hub/</loc>
     <priority>1.0</priority>
   </url>
+  <url>
+    <loc>https://gabrieltuliobr.github.io/portfolio/premiere-hub/en/</loc>
+    <priority>1.0</priority>
+  </url>
 </urlset>

@@ -1,0 +1,1532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Premiere Hub — Automation and AI in the Premiere Pro Timeline</title>
+  <meta name="description" content="Extension for Adobe Premiere Pro (Windows), version 1.1.7: Auto-Cut, Auto-Zoom, offline captions, chapters, voice leveler, Packs, image paste and Ease Studio." />
+  <meta name="theme-color" content="#0b0b0f" />
+  <link rel="alternate" hreflang="pt-BR" href="https://gabrieltuliobr.github.io/portfolio/premiere-hub/" />
+  <link rel="alternate" hreflang="en" href="https://gabrieltuliobr.github.io/portfolio/premiere-hub/en/" />
+  <link rel="alternate" hreflang="x-default" href="https://gabrieltuliobr.github.io/portfolio/premiere-hub/en/" />
+  <meta property="og:title" content="Premiere Hub — Automation and AI in the Premiere Pro Timeline" />
+  <meta property="og:description" content="Auto-Cut, Auto-Zoom, offline captions, chapters, voice leveler, Packs, image paste and Ease Studio. Version 1.1.7 for Windows." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://gabrieltuliobr.github.io/portfolio/premiere-hub/en/" />
+  <meta property="og:image" content="https://gabrieltuliobr.github.io/portfolio/premiere-hub/media/premiere-hub-poster.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Premiere Hub — Automation and AI in the Premiere Pro Timeline" />
+  <meta name="twitter:description" content="Silence removal, Auto-Zoom and offline captions in Premiere Pro. Version 1.1.7." />
+  <meta name="twitter:image" content="https://gabrieltuliobr.github.io/portfolio/premiere-hub/media/premiere-hub-poster.jpg" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* Tokens herdados exatamente da home do portfólio (J:\portfolio\index.html) */
+    :root {
+      --bg: #0b0b0f;
+      --paper-dark: #131319;
+      --paper-elev: #191922;
+      --paper-line: rgba(255, 255, 255, 0.085);
+      --paper-line-strong: rgba(255, 255, 255, 0.2);
+      --text: #f4f4f6;
+      --text-soft: #a1a1aa;
+      --text-muted: #71717a;
+      --yellow: #ffcb05;
+      --yellow-hover: #ffd633;
+      --yellow-soft: rgba(255, 203, 5, 0.14);
+      --yellow-line: rgba(255, 203, 5, 0.45);
+      --ink: #0b0b0f;
+      --radius-card: 10px;
+      --radius-ctrl: 8px;
+      --radius-tag: 4px;
+      --ease: 150ms cubic-bezier(0.23, 1, 0.32, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      font-size: 15px;
+      line-height: 1.6;
+      overflow-x: hidden;
+      position: relative;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Textura sutil de papel escuro herdada da home */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.055;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Space Grotesk', 'Inter', sans-serif;
+      letter-spacing: -0.025em;
+      line-height: 1.12;
+    }
+
+    code, pre, .font-mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; }
+
+    :focus-visible {
+      outline: 2px solid var(--yellow);
+      outline-offset: 2px;
+    }
+
+    .container {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 22px;
+    }
+
+    /* Topbar alinhada com a home (1080px, fosca, sem blur) */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--bg);
+      border-bottom: 1px solid var(--paper-line);
+    }
+
+    .topbar-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 13px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text);
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 1.08rem;
+      min-width: 0;
+      white-space: nowrap;
+    }
+
+    .brand-dot {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      background: var(--yellow);
+      color: var(--ink);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: var(--text-soft);
+      font-size: 0.88rem;
+      font-weight: 500;
+      padding: 6px 11px;
+      border-radius: var(--radius-ctrl);
+      transition: color var(--ease), background-color var(--ease);
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    /* Botões no padrão exato da home (sem glow, sem pílula 999px) */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: 'Space Grotesk', 'Inter', sans-serif;
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 10px 16px;
+      border-radius: var(--radius-ctrl);
+      border: 1px solid var(--paper-line);
+      background: var(--paper-elev);
+      color: var(--text);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color var(--ease), border-color var(--ease), color var(--ease), transform var(--ease);
+      user-select: none;
+    }
+
+    .btn:hover {
+      border-color: var(--yellow-line);
+      background: #20202b;
+    }
+
+    .btn:active { transform: scale(0.98); }
+
+    .btn-yellow {
+      background: var(--yellow);
+      color: var(--ink);
+      border-color: var(--yellow);
+    }
+
+    .btn-yellow:hover {
+      background: var(--yellow-hover);
+      border-color: var(--yellow-hover);
+      color: var(--ink);
+    }
+
+    .btn-sm {
+      padding: 7px 13px;
+      font-size: 0.84rem;
+    }
+
+    .btn svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+    }
+
+    /* Seções */
+    .section {
+      padding: 58px 0;
+      border-top: 1px solid var(--paper-line);
+    }
+
+    .section-title {
+      font-size: clamp(1.5rem, 2.8vw, 2.05rem);
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .section-sub {
+      color: var(--text-soft);
+      font-size: 0.95rem;
+      max-width: 640px;
+      margin-bottom: 26px;
+    }
+
+    /* Hero Assimétrico (2 colunas) */
+    .hero {
+      padding: 56px 0 58px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
+      gap: 36px;
+      align-items: center;
+    }
+
+    .hero-copy { min-width: 0; }
+
+    .hero h1 {
+      font-size: clamp(2rem, 3.8vw, 2.95rem);
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .hero-lead {
+      font-size: 1rem;
+      color: var(--text-soft);
+      max-width: 500px;
+      margin-bottom: 24px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 18px;
+      padding-top: 18px;
+      border-top: 1px dashed rgba(255, 255, 255, 0.14);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      color: var(--text-soft);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .hero-meta strong {
+      color: var(--yellow);
+      font-weight: 700;
+    }
+
+    /* Janela do player de vídeo */
+    .player-sheet {
+      background: var(--paper-dark);
+      border: 1px solid var(--paper-line);
+      border-radius: var(--radius-card);
+      overflow: hidden;
+      min-width: 0;
+    }
+
+    .player-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 13px;
+      background: var(--paper-elev);
+      border-bottom: 1px solid var(--paper-line);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      color: var(--text-soft);
+    }
+
+    .player-bar-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .player-bar-left svg {
+      width: 14px;
+      height: 14px;
+      color: var(--yellow);
+      flex-shrink: 0;
+    }
+
+    .player-stage {
+      aspect-ratio: 16 / 9;
+      background: #07070a;
+    }
+
+    .player-stage video {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+    }
+
+    /* Painéis Dark Paper (mesmo vocabulário da home, raio contido 10px) */
+    .split-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .sheet {
+      background: var(--paper-dark);
+      border: 1px solid var(--paper-line);
+      border-radius: var(--radius-card);
+      padding: 20px;
+      min-width: 0;
+      transition: border-color var(--ease);
+    }
+
+    .sheet:hover { border-color: rgba(255, 203, 5, 0.26); }
+
+    .sheet-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .sheet-title-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .sheet-title-wrap svg {
+      width: 17px;
+      height: 17px;
+      color: var(--yellow);
+      flex-shrink: 0;
+    }
+
+    .sheet-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .inline-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      font-weight: 500;
+      color: var(--text-soft);
+      background: var(--paper-elev);
+      border: 1px solid var(--paper-line);
+      border-radius: var(--radius-tag);
+      padding: 2px 7px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .inline-tag-yellow {
+      color: var(--yellow);
+      background: var(--yellow-soft);
+      border-color: var(--yellow-line);
+    }
+
+    .sheet p {
+      font-size: 0.9rem;
+      color: var(--text-soft);
+      margin-bottom: 14px;
+    }
+
+    .cmd-list {
+      list-style: none;
+      border-top: 1px dashed rgba(255, 255, 255, 0.14);
+    }
+
+    .cmd-list li {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 10px;
+      align-items: baseline;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--paper-line);
+    }
+
+    .cmd-list li:last-child { border-bottom: 0; }
+
+    .cmd-quote {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      color: var(--text);
+      overflow-wrap: break-word;
+    }
+
+    .cmd-target {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--yellow);
+      white-space: nowrap;
+    }
+
+    .state-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .state-chip {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--text-soft);
+      background: var(--bg);
+      border: 1px solid var(--paper-line);
+      border-radius: var(--radius-tag);
+      padding: 3px 8px;
+    }
+
+    /* Bloco de código MCP */
+    .code-box {
+      background: var(--bg);
+      border: 1px solid var(--paper-line);
+      border-radius: var(--radius-ctrl);
+      overflow: hidden;
+    }
+
+    .code-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 12px;
+      background: var(--paper-elev);
+      border-bottom: 1px solid var(--paper-line);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--text-soft);
+    }
+
+    .code-pre {
+      padding: 12px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      line-height: 1.55;
+      color: #e4e4e7;
+      overflow-x: auto;
+      white-space: pre;
+    }
+
+    .copy-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 9px;
+      border-radius: var(--radius-tag);
+      border: 1px solid var(--paper-line);
+      background: var(--paper-dark);
+      color: var(--text-soft);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      cursor: pointer;
+      transition: color var(--ease), border-color var(--ease);
+    }
+
+    .copy-btn:hover {
+      color: var(--yellow);
+      border-color: var(--yellow-line);
+    }
+
+    .copy-btn svg { width: 12px; height: 12px; }
+
+    /* Lista densa e escaneável das 12 ferramentas */
+    .tools-ledger {
+      background: var(--paper-dark);
+      border: 1px solid var(--paper-line);
+      border-radius: var(--radius-card);
+      overflow: hidden;
+    }
+
+    .tools-ledger-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 12px 16px;
+      background: var(--paper-elev);
+      border-bottom: 1px solid var(--paper-line);
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+
+    .tools-ledger-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .tool-row {
+      padding: 13px 16px;
+      border-right: 1px solid var(--paper-line);
+      border-bottom: 1px solid var(--paper-line);
+      min-width: 0;
+    }
+
+    .tool-row:nth-child(3n) { border-right: 0; }
+    .tool-row:nth-last-child(-n+3) { border-bottom: 0; }
+
+    .tool-row-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .tool-name-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .tool-name-wrap svg {
+      width: 13px;
+      height: 13px;
+      color: var(--text-soft);
+      flex-shrink: 0;
+    }
+
+    .tool-id {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--text);
+      overflow-wrap: anywhere;
+    }
+
+    .tool-tier {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .tool-tier.is-pro { color: var(--yellow); }
+
+    .tool-desc {
+      font-size: 0.82rem;
+      color: var(--text-soft);
+      line-height: 1.45;
+    }
+
+    /* Planos (#planos) — Grid definitivo nos <li> sem overflow */
+    .plans-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      align-items: stretch;
+      margin-bottom: 22px;
+    }
+
+    .plan-card {
+      background: var(--paper-dark);
+      border: 1px solid var(--paper-line);
+      border-radius: var(--radius-card);
+      padding: 22px 20px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      min-width: 0;
+      transition: border-color var(--ease);
+    }
+
+    .plan-card:hover { border-color: var(--paper-line-strong); }
+
+    .plan-card.plan-pro {
+      background: var(--paper-elev);
+      border-color: var(--yellow);
+    }
+
+    .plan-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .plan-name {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+
+    .plan-price {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .plan-amount {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.75rem;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      font-variant-numeric: tabular-nums;
+      color: var(--text);
+    }
+
+    .plan-period {
+      font-size: 0.84rem;
+      color: var(--text-soft);
+    }
+
+    .plan-desc {
+      font-size: 0.86rem;
+      color: var(--text-soft);
+      line-height: 1.5;
+    }
+
+    .plan-features {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+      padding-top: 14px;
+      border-top: 1px dashed rgba(255, 255, 255, 0.14);
+    }
+
+    .plan-features li {
+      display: grid;
+      grid-template-columns: 16px minmax(0, 1fr);
+      gap: 10px;
+      align-items: start;
+      font-size: 0.875rem;
+      line-height: 1.45;
+      color: #d4d4d8;
+      overflow-wrap: break-word;
+    }
+
+    .plan-features li svg {
+      width: 15px;
+      height: 15px;
+      margin-top: 2px;
+      color: var(--text-soft);
+    }
+
+    .plan-pro .plan-features li svg { color: var(--yellow); }
+    .plan-features li span { min-width: 0; overflow-wrap: break-word; }
+    .plan-features li strong { color: var(--text); font-weight: 600; }
+    .plan-cta { width: 100%; }
+
+    /* Tabela comparativa enxuta */
+    .table-wrap {
+      background: var(--paper-dark);
+      border: 1px solid var(--paper-line);
+      border-radius: var(--radius-card);
+      overflow-x: auto;
+    }
+
+    .compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 520px;
+      font-size: 0.85rem;
+    }
+
+    .compare-table th,
+    .compare-table td {
+      padding: 10px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--paper-line);
+    }
+
+    .compare-table thead th {
+      background: var(--paper-elev);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--text-soft);
+    }
+
+    .compare-table thead th.col-pro { color: var(--yellow); }
+    .compare-table tbody tr:last-child td { border-bottom: 0; }
+
+    .compare-table td:not(:first-child),
+    .compare-table th:not(:first-child) {
+      text-align: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-variant-numeric: tabular-nums;
+      width: 120px;
+    }
+
+    .compare-table td:first-child { color: var(--text-soft); }
+    .cell-yes { color: var(--text); }
+    .cell-accent { color: var(--yellow); }
+    .cell-no { color: var(--text-muted); }
+
+    /* Missões + Indique e Ganhe */
+    .perks-strip {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .perk-metrics {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      font-variant-numeric: tabular-nums;
+      color: var(--text);
+    }
+
+    .perk-metrics span {
+      padding: 4px 8px;
+      border-radius: var(--radius-tag);
+      background: var(--bg);
+      border: 1px solid var(--paper-line);
+    }
+
+    /* Download & Instalação */
+    .download-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .release-notes {
+      padding: 12px 14px;
+      background: var(--bg);
+      border: 1px solid var(--paper-line);
+      border-radius: var(--radius-ctrl);
+      font-size: 0.85rem;
+      color: var(--text-soft);
+      margin: 12px 0 16px;
+      white-space: pre-line;
+      overflow-wrap: break-word;
+    }
+
+    .inline-copy-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 12px;
+      background: var(--bg);
+      border: 1px solid var(--paper-line);
+      border-radius: var(--radius-ctrl);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      color: var(--text);
+      margin-top: 8px;
+      min-width: 0;
+    }
+
+    .inline-copy-row span { min-width: 0; overflow-wrap: anywhere; }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .step-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--ink);
+      background: var(--yellow);
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 10px;
+    }
+
+    .step-box h3 { font-size: 1rem; margin-bottom: 6px; }
+    .step-box p { font-size: 0.86rem; color: var(--text-soft); margin-bottom: 0; }
+
+    /* FAQ (<details>) com divisores 1px */
+    .faq-list {
+      max-width: 780px;
+      border-top: 1px solid var(--paper-line);
+    }
+
+    details.faq-item { border-bottom: 1px solid var(--paper-line); }
+
+    details.faq-item summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 15px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: var(--text);
+      transition: color var(--ease);
+    }
+
+    details.faq-item summary::-webkit-details-marker { display: none; }
+    details.faq-item summary:hover { color: var(--yellow); }
+
+    details.faq-item summary::after {
+      content: "+";
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.05rem;
+      color: var(--text-soft);
+      flex-shrink: 0;
+    }
+
+    details.faq-item[open] summary::after {
+      content: "−";
+      color: var(--yellow);
+    }
+
+    details.faq-item p {
+      padding: 0 0 15px;
+      font-size: 0.9rem;
+      color: var(--text-soft);
+      max-width: 700px;
+    }
+
+    /* Footer */
+    footer {
+      position: relative;
+      z-index: 2;
+      border-top: 1px solid var(--paper-line);
+      padding: 30px 0 42px;
+      color: var(--text-soft);
+      font-size: 0.84rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .footer-links a {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      color: var(--text-soft);
+      transition: color var(--ease);
+    }
+
+    .footer-links a:hover { color: var(--yellow); }
+    .footer-links a svg { width: 14px; height: 14px; }
+
+    /* Modal de Checkout (fosco, sólido, sem blur) */
+    .modal-scrim {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(11, 11, 15, 0.86);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-scrim.open { display: flex; }
+
+    .modal-box {
+      width: 100%;
+      max-width: 440px;
+      background: var(--paper-dark);
+      border: 1px solid var(--yellow-line);
+      border-radius: var(--radius-card);
+      padding: 20px;
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .modal-title {
+      font-size: 1.12rem;
+      font-weight: 700;
+      margin-top: 6px;
+    }
+
+    .modal-close {
+      width: 30px;
+      height: 30px;
+      border-radius: var(--radius-ctrl);
+      border: 1px solid var(--paper-line);
+      background: var(--paper-elev);
+      color: var(--text-soft);
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .modal-close:hover {
+      border-color: var(--yellow-line);
+      color: var(--yellow);
+    }
+
+    .modal-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .modal-actions .btn { width: 100%; }
+
+    /* Responsividade (1280px, 768px, 375px) */
+    @media (max-width: 960px) {
+      .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 26px; }
+      .tools-ledger-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .tool-row:nth-child(3n) { border-right: 1px solid var(--paper-line); }
+      .tool-row:nth-child(2n) { border-right: 0; }
+      .tool-row:nth-last-child(-n+3) { border-bottom: 1px solid var(--paper-line); }
+      .tool-row:nth-last-child(-n+2) { border-bottom: 0; }
+      .plans-grid, .download-grid, .steps-grid { grid-template-columns: minmax(0, 1fr); }
+    }
+
+    @media (max-width: 720px) {
+      .nav-hide-sm { display: none; }
+      .split-2, .perks-strip { grid-template-columns: minmax(0, 1fr); }
+      .tools-ledger-grid { grid-template-columns: minmax(0, 1fr); }
+      .tool-row { border-right: 0 !important; border-bottom: 1px solid var(--paper-line) !important; }
+      .tool-row:last-child { border-bottom: 0 !important; }
+    }
+
+    @media (max-width: 560px) {
+      .container, .topbar-inner { padding-left: 16px; padding-right: 16px; }
+      .hero { padding: 36px 0 42px; }
+      .section { padding: 42px 0; }
+      .nav-links { display: none; }
+      .cmd-list li { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="./" class="brand">
+        <span class="brand-dot" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16"/><path d="M4 12h10"/><path d="M4 18h13"/><path d="M18 11v8"/></svg>
+        </span>
+        <span>Premiere<span style="color: var(--yellow);">Hub</span></span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="../../">← Tuio.mp4</a>
+        <a href="#ferramentas">Tools</a>
+        <a href="#planos">Plans</a>
+        <a class="nav-hide-sm" href="#faq">FAQ</a>
+      </nav>
+      <div style="display: flex; gap: 8px;">
+        <a class="btn btn-sm" href="../" hreflang="pt-BR" lang="pt-BR" title="Versão em português">PT</a>
+        <a class="btn btn-yellow btn-sm" href="#download">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+          <span>Download</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- HERO ASSIMÉTRICO (2 COLUNAS) -->
+    <section class="hero">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <h1>Automation and AI in your Premiere Pro timeline.</h1>
+          <p class="hero-lead">
+            A CEP extension with a local Engine. Version 1.1.7 includes Auto-Cut, Auto-Zoom, offline captions, chapters, a voice leveler, Packs, image paste and Ease Studio. The panel is in Portuguese for now.
+          </p>
+          <p class="hero-lead">
+            Version 2.0 is in development.
+          </p>
+          <div class="hero-actions">
+            <a id="hero-download-btn" class="btn btn-yellow" href="https://github.com/gabrieltulioBR/premiere-hub/releases/latest" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+              <span>Download Free</span>
+            </a>
+            <a class="btn" href="#ferramentas">See the tools</a>
+          </div>
+          <div class="hero-meta" id="hero-meta">
+            <strong id="hero-version">v1.1.7</strong>
+            <span>Windows 10/11</span>
+            <span>Premiere Pro CEP</span>
+            <span>Engine 127.0.0.1</span>
+          </div>
+        </div>
+
+        <div class="player-sheet" id="demo-showcase">
+          <div class="player-bar">
+            <span class="player-bar-left">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m10 9 5 3-5 3V9Z"/></svg>
+              <span>premiere-hub-lancamento.mp4</span>
+            </span>
+            <span>16:9</span>
+          </div>
+          <div class="player-stage">
+            <video controls preload="metadata" playsinline poster="../media/premiere-hub-poster.jpg">
+              <source src="../media/premiere-hub-lancamento.mp4" type="video/mp4" />
+              <source src="../media/premiere-hub-teaser.mp4" type="video/mp4" />
+              Your browser does not support HTML5 video.
+            </video>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FERRAMENTAS DA 1.1.7 -->
+    <section class="section" id="ferramentas">
+      <h2 class="section-title">What's in 1.1.7</h2>
+      <p class="section-sub">Your media is processed on your own computer by the local Engine.</p>
+      <div class="split-2">
+        <div class="sheet">
+          <h3 class="sheet-title">Auto-Cut</h3>
+          <p style="margin: 6px 0 0;">Finds silences and shows the waveform, so you can review the cuts before applying them.</p>
+        </div>
+        <div class="sheet">
+          <h3 class="sheet-title">Auto-Zoom</h3>
+          <p style="margin: 6px 0 0;">Preview the moves, pace and intensity, on an adjustment layer or on the clip itself.</p>
+        </div>
+        <div class="sheet">
+          <h3 class="sheet-title">Offline captions</h3>
+          <p style="margin: 6px 0 0;">Transcribes with Whisper on your PC. Editable caption track or animated captions.</p>
+        </div>
+        <div class="sheet">
+          <h3 class="sheet-title">Chapters</h3>
+          <p style="margin: 6px 0 0;">Generates chapters, lets you adjust titles and times, and creates the markers.</p>
+        </div>
+        <div class="sheet">
+          <h3 class="sheet-title">Voice leveler</h3>
+          <p style="margin: 6px 0 0;">Four FFmpeg passes with a LUFS target.</p>
+        </div>
+        <div class="sheet">
+          <h3 class="sheet-title">Packs</h3>
+          <p style="margin: 6px 0 0;">Your SFX, music and video folders inside the panel.</p>
+        </div>
+        <div class="sheet">
+          <h3 class="sheet-title">Image paste</h3>
+          <p style="margin: 6px 0 0;">The image you copied with Ctrl+C becomes a PNG and lands at the playhead.</p>
+        </div>
+        <div class="sheet">
+          <h3 class="sheet-title">Ease Studio</h3>
+          <p style="margin: 6px 0 0;">Bézier curves for keyframes, with presets.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PLANOS (#planos) + TABELA COMPARATIVA -->
+    <section class="section" id="planos">
+      <h2 class="section-title">Plans</h2>
+      <p class="section-sub">
+        The MCP Server and your own key (BYOK / Ollama) stay available on the Free plan. Paid plans include a ready-to-use quota for Muca, the built-in editing assistant, with no API to set up. Prices are in Brazilian reais (R$), and checkout is on Kiwify, a Brazilian platform.
+      </p>
+
+      <p class="sheet" style="margin-bottom: 22px; border-color: var(--yellow);"><strong style="color: var(--yellow);">2.0 presale.</strong> What the paid plans describe is not in the current download (1.1.7) yet. Version 2.0 is in development and is expected by February 28, 2027. If it is late, you can cancel and ask for your money back. The subscription is monthly, and billing starts when you buy, before delivery. You can change your mind within 7 days and get a refund: <a href="https://reembolso.kiwify.com.br/" target="_blank" rel="noopener" style="color: var(--yellow); text-decoration: underline;">request a refund on Kiwify</a>. Coupons apply to the first charge only.</p>
+
+      <p class="sheet" id="vendedor" style="margin-bottom: 22px;"><strong style="color: var(--text);">Seller:</strong> Gabriel Túlio Santos Silva, an individual based in Brazil. Online store, with no in-person service. Contact: <a href="mailto:gabrieltulio3008@gmail.com" style="color: var(--yellow); text-decoration: underline;">gabrieltulio3008@gmail.com</a>.
+        Address: Rua Floriano Peixoto, 37A, Padre Roma, Jaboatão dos Guararapes/PE, postal code 54100-275, Brazil.
+        CPF (Brazilian taxpayer ID) 710.209.094-39
+      </p>
+
+      <div class="plans-grid">
+        <!-- GRÁTIS -->
+        <article class="plan-card">
+          <div>
+            <div class="plan-head">
+              <h3 class="plan-name">Free</h3>
+              <span class="inline-tag">Forever</span>
+            </div>
+            <div class="plan-price">
+              <span class="plan-amount">R$ 0</span>
+              <span class="plan-period">/ month</span>
+            </div>
+          </div>
+          <p class="plan-desc">7-day trial to test everything in the timeline, plus ongoing use through MCP or BYOK.</p>
+          <ul class="plan-features">
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+              <span>7-day trial: <strong>15 Muca actions</strong> + bonus missions</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+              <span><strong>MCP Server (12 tools)</strong> and your own key / Ollama included</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+              <span>Core tools: silence removal, Packs and Markers</span>
+            </li>
+          </ul>
+          <a id="free-plan-download-btn" class="btn plan-cta" href="https://github.com/gabrieltulioBR/premiere-hub/releases/latest" target="_blank" rel="noopener">
+            Download 1.1.7
+          </a>
+        </article>
+
+        <!-- STARTER -->
+        <article class="plan-card">
+          <div>
+            <div class="plan-head">
+              <h3 class="plan-name">Starter</h3>
+              <span class="inline-tag">Weekly use</span>
+            </div>
+            <div class="plan-price">
+              <span class="plan-amount">R$ 19.90</span>
+              <span class="plan-period">/ month</span>
+            </div>
+          </div>
+          <p class="plan-desc">Ready-to-use monthly Muca quota + zoom, caption and voice automation.</p>
+          <ul class="plan-features">
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+              <span><strong>200 Muca actions/month</strong> with no external API to set up</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+              <span>Everything in Free + Auto-Zoom, Captions and LUFS Leveler</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+              <span>Refer and earn: <strong>+80 actions</strong> per friend who subscribes</span>
+            </li>
+          </ul>
+          <a class="btn plan-cta" href="https://pay.kiwify.com.br/fkfnoFO" target="_blank" rel="noopener">
+            Buy Starter in presale
+          </a>
+        </article>
+
+        <!-- PRO -->
+        <article class="plan-card plan-pro">
+          <div>
+            <div class="plan-head">
+              <h3 class="plan-name">Pro</h3>
+              <span class="inline-tag inline-tag-yellow">Complete</span>
+            </div>
+            <div class="plan-price">
+              <span class="plan-amount">R$ 59.90</span>
+              <span class="plan-period">/ month</span>
+            </div>
+          </div>
+          <p class="plan-desc">High-volume editing with Brazilian Portuguese filler-word removal, scene detection and the YouTube pack.</p>
+          <ul class="plan-features">
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+              <span><strong>800 Muca actions/month</strong> with proxy priority</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+              <span>Everything in Starter + filler words (Brazilian Portuguese), Scenes and Chapters/YouTube</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+              <span>Refer and earn: <strong>+100 actions</strong> per friend who subscribes</span>
+            </li>
+          </ul>
+          <a class="btn btn-yellow plan-cta" href="https://pay.kiwify.com.br/zDHvQM3" target="_blank" rel="noopener">
+            Buy Pro in presale
+          </a>
+        </article>
+      </div>
+
+      <!-- TABELA COMPARATIVA ENXUTA -->
+      <div class="table-wrap">
+        <table class="compare-table" aria-label="Quick plan comparison">
+          <thead>
+            <tr>
+              <th>Feature</th>
+              <th>Free</th>
+              <th>Starter</th>
+              <th class="col-pro">Pro</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Muca actions (ready-to-use proxy)</td>
+              <td>15 (trial 7d)</td>
+              <td>200 / month</td>
+              <td class="cell-accent">800 / month</td>
+            </tr>
+            <tr>
+              <td>MCP Server (12 tools) + BYOK / Ollama</td>
+              <td class="cell-yes">✓</td>
+              <td class="cell-yes">✓</td>
+              <td class="cell-accent">✓</td>
+            </tr>
+            <tr>
+              <td>Auto-Cut, local Packs and Markers</td>
+              <td class="cell-yes">✓</td>
+              <td class="cell-yes">✓</td>
+              <td class="cell-accent">✓</td>
+            </tr>
+            <tr>
+              <td>Auto-Zoom, AI Captions and LUFS Leveler</td>
+              <td>Trial / BYOK</td>
+              <td class="cell-yes">✓</td>
+              <td class="cell-accent">✓</td>
+            </tr>
+            <tr>
+              <td>Filler words (Brazilian Portuguese), FFmpeg Scenes and YouTube Pack</td>
+              <td>Trial / BYOK</td>
+              <td class="cell-no">—</td>
+              <td class="cell-accent">✓</td>
+            </tr>
+            <tr>
+              <td>Bonus per paid referral</td>
+              <td>+10 (mission)</td>
+              <td>+80 actions</td>
+              <td class="cell-accent">+100 actions</td>
+            </tr>
+            <tr>
+              <td>Computers per License Key</td>
+              <td class="cell-no">—</td>
+              <td>1 PC</td>
+              <td class="cell-accent">1 PC</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- MISSÕES + INDIQUE E GANHE -->
+    <section class="section" id="recompensas">
+      <div class="perks-strip">
+        <div class="sheet">
+          <div class="sheet-head">
+            <span class="sheet-title-wrap">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+              <h3 class="sheet-title">Free trial missions</h3>
+            </span>
+          </div>
+          <p>Complete up to 3 quick tasks in the Account &amp; License window (Conta &amp; Licença) to add 20 extra actions to your trial.</p>
+          <div class="perk-metrics">
+            <span>+5 Verify email</span>
+            <span>+5 First tool</span>
+            <span>+10 First referral</span>
+          </div>
+        </div>
+        <div class="sheet">
+          <div class="sheet-head">
+            <span class="sheet-title-wrap">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg>
+              <h3 class="sheet-title">Refer and earn</h3>
+            </span>
+          </div>
+          <p>Every editor gets a unique <code>PH-XXXXXX</code> code in the panel. When a friend subscribes with your code, the bonus is added to your account automatically.</p>
+          <div class="perk-metrics">
+            <span>Starter: +80 actions</span>
+            <span>Pro: +100 actions</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DOWNLOAD OFICIAL + INSTALAÇÃO -->
+    <section class="section" id="download">
+      <h2 class="section-title">Download and install</h2>
+      <p class="section-sub">
+        The link checks the official manifest automatically (Cloudflare Worker → GitHub Pages → GitHub Releases), with a SHA-256 checksum.
+      </p>
+
+      <div class="download-grid">
+        <div class="sheet">
+          <div class="sheet-head">
+            <h3 class="sheet-title" id="dl-title">Premiere Hub 1.1.7</h3>
+            <span class="inline-tag inline-tag-yellow" id="dl-badge">v1.1.7</span>
+          </div>
+          <p id="dl-subtitle">Full package: CEP extension + local Engine + automated installer for Windows.</p>
+          <div class="release-notes" id="dl-notes">Looking for the latest version...</div>
+          <div class="hero-actions" style="margin-bottom: 0;">
+            <a id="dl-primary-btn" class="btn btn-yellow" href="https://github.com/gabrieltulioBR/premiere-hub/releases/latest" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+              <span>Download Official ZIP (v1.1.7)</span>
+            </a>
+            <a class="btn" href="https://github.com/gabrieltulioBR/premiere-hub/releases" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+              <span>GitHub Releases</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="sheet">
+          <div class="sheet-head">
+            <h3 class="sheet-title">SHA-256 integrity</h3>
+            <span class="inline-tag">Verifiable</span>
+          </div>
+          <p>Check the package hash before installing it in Premiere Pro.</p>
+          <div class="inline-copy-row">
+            <span id="dl-sha">Checking...</span>
+            <button type="button" class="copy-btn" onclick="copyText('dl-sha', this)">Copy</button>
+          </div>
+          <p style="margin-top: 12px; margin-bottom: 0; font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; color: var(--text-soft);" id="dl-source">
+            Source: checking...
+          </p>
+        </div>
+      </div>
+
+      <div class="steps-grid" id="instalacao">
+        <div class="sheet step-box">
+          <span class="step-num">01</span>
+          <h3>Download and extract the ZIP</h3>
+          <p>Extract the package to a temporary folder on Windows.</p>
+        </div>
+        <div class="sheet step-box">
+          <span class="step-num">02</span>
+          <h3>Install to the CEP folder</h3>
+          <p>Close Premiere and run <code>instalar-tudo.bat</code>. It makes a backup and installs to:</p>
+          <div class="inline-copy-row">
+            <span id="cep-path">%APPDATA%\Adobe\CEP\extensions\PremiereHub</span>
+            <button type="button" class="copy-btn" onclick="copyText('cep-path', this)">Copy</button>
+          </div>
+        </div>
+        <div class="sheet step-box">
+          <span class="step-num">03</span>
+          <h3>Open it in Premiere Pro</h3>
+          <p>Go to <strong>Window → Extensions → Premiere Hub</strong>. The local Engine starts automatically.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="faq">
+      <h2 class="section-title">Frequently asked questions</h2>
+      <p class="section-sub">Price, requirements and compatibility for version 1.1.7.</p>
+
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>How much does it cost?</summary>
+          <p>Version 1.1.7 is free.</p>
+        </details>
+        <details class="faq-item">
+          <summary>What is a Muca action?</summary>
+          <p>It is one call to the AI. A simple request uses 1 action. A request that uses panel tools can use up to 4.</p>
+        </details>
+        <details class="faq-item">
+          <summary>What do I need to have installed?</summary>
+          <p>Windows 10/11, Premiere Pro and Node.js 22 or newer. To work with media, FFmpeg. For captions and chapters, Whisper.cpp with a multilingual GGML model. These tools are not included in the ZIP.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Are my videos sent to the cloud?</summary>
+          <p>No. Video and audio are processed on your computer. The panel uses the internet to check for updates.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Which Premiere versions does it work with?</summary>
+          <p>The manifest accepts Premiere Pro 12 (CC 2018) and later, but not every version has been tested. Timeline testing is partial, so try your edits on a copy of the project.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>
+        <strong style="color: var(--text);">© 2026 Tuio · Premiere Hub</strong>
+        <p style="margin-top: 4px; max-width: 600px; font-size: 0.78rem; color: var(--text-muted);">
+          Adobe and Adobe Premiere Pro are registered trademarks of Adobe Inc. Independent project created by Gabriel Túlio.
+        </p>
+      </div>
+      <div class="footer-links">
+        <a href="../../">← Tuio.mp4</a>
+        <a href="#planos">Plans</a>
+        <a href="#faq">FAQ</a>
+        <a href="./privacy/">Privacy and cookies</a>
+        <a href="https://github.com/gabrieltulioBR/premiere-hub" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+          <span>GitHub</span>
+        </a>
+        <a href="https://github.com/gabrieltulioBR/premiere-hub/issues" target="_blank" rel="noopener">Issues</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="sheet" id="cookie-note" role="region" aria-label="Cookie notice" hidden style="position: fixed; right: 16px; bottom: 16px; z-index: 90; width: min(380px, calc(100% - 32px));">
+    <p style="margin: 0 0 12px; font-size: 0.86rem;">This site does not use tracking or advertising cookies. <a href="./privacy/" style="color: var(--yellow); text-decoration: underline;">See privacy and cookies</a></p>
+    <button type="button" class="btn" id="cookie-ok">Got it</button>
+  </div>
+  <script>
+    // Aviso apenas informativo. Antes de instalar pixel ou analytics, trocar por "Aceitar" e "Recusar" e só carregar após o aceite.
+    (function () {
+      var note = document.getElementById("cookie-note");
+      try { note.hidden = localStorage.getItem("ph_cookie_note") === "1"; } catch (e) { note.hidden = false; }
+      document.getElementById("cookie-ok").addEventListener("click", function () {
+        note.hidden = true;
+        try { localStorage.setItem("ph_cookie_note", "1"); } catch (e) {}
+      });
+    })();
+  </script>
+
+  <script>
+    function copyText(elementId, btn) {
+      var el = document.getElementById(elementId);
+      if (!el) return;
+      copyRawText(el.textContent.trim(), btn);
+    }
+
+    function copyRawText(text, btn) {
+      function done() {
+        if (!btn) return;
+        var span = btn.querySelector("span") || btn;
+        var old = span.textContent;
+        span.textContent = "Copied";
+        setTimeout(function () { span.textContent = old; }, 1600);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(function () {});
+        return;
+      }
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); done(); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
+    (async function loadLatestRelease() {
+      var sources = [
+        { name: "Cloudflare Worker", url: "https://premiere-hub-updates.gabrieltuliobr.workers.dev/latest.json", kind: "manifest" },
+        { name: "GitHub Pages", url: "https://gabrieltuliobr.github.io/premiere-hub/latest.json", kind: "manifest" },
+        { name: "GitHub Releases", url: "https://api.github.com/repos/gabrieltulioBR/premiere-hub/releases/latest", kind: "github" }
+      ];
+
+      var release = null;
+      var usedSource = "GitHub Releases";
+
+      for (var i = 0; i < sources.length; i++) {
+        try {
+          var res = await fetch(sources[i].url, { cache: "no-store" });
+          if (!res.ok) continue;
+          var data = await res.json();
+          if (sources[i].kind === "manifest" && data && data.version && data.zipUrl) {
+            release = data;
+            usedSource = sources[i].name;
+            break;
+          }
+          if (sources[i].kind === "github" && data && data.tag_name) {
+            var asset = (data.assets || []).find(function (a) { return /\.zip$/i.test(a.name || ""); });
+            release = {
+              version: String(data.tag_name).replace(/^v/i, ""),
+              zipUrl: asset ? asset.browser_download_url : data.html_url,
+              sha256: "",
+              notes: data.body || ""
+            };
+            usedSource = sources[i].name;
+            break;
+          }
+        } catch (e) {}
+      }
+
+      if (!release) {
+        document.getElementById("hero-version").textContent = "GitHub Releases";
+        document.getElementById("dl-notes").textContent = "See the release notes on the GitHub Releases page (in Portuguese).";
+        document.getElementById("dl-sha").textContent = "Available in the release SHA256SUMS.txt";
+        document.getElementById("dl-source").textContent = "Source: GitHub Releases";
+        return;
+      }
+
+      var verLabel = "v" + String(release.version).replace(/^v/i, "");
+      document.getElementById("hero-version").textContent = verLabel;
+      document.getElementById("dl-badge").textContent = verLabel;
+      document.getElementById("dl-title").textContent = "Premiere Hub " + verLabel;
+      document.getElementById("dl-notes").textContent = "See the release notes on the GitHub Releases page (in Portuguese).";
+      document.getElementById("dl-sha").textContent = release.sha256 || "See SHA256SUMS.txt on GitHub Releases";
+      document.getElementById("dl-source").textContent = "Source: " + usedSource;
+
+      var heroBtn = document.getElementById("hero-download-btn");
+      var dlBtn = document.getElementById("dl-primary-btn");
+      if (heroBtn) {
+        heroBtn.href = release.zipUrl;
+        var heroSpan = heroBtn.querySelector("span");
+        if (heroSpan) heroSpan.textContent = "Download Free (" + verLabel + ")";
+      }
+      if (dlBtn) {
+        dlBtn.href = release.zipUrl;
+        var dlSpan = dlBtn.querySelector("span");
+        if (dlSpan) dlSpan.textContent = "Download Official ZIP (" + verLabel + ")";
+      }
+    })();
+  </script>
+</body>
+</html>

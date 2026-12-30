@@ -6,6 +6,9 @@
   <title>Premiere Hub — Automação e IA na Timeline do Premiere Pro</title>
   <meta name="description" content="Extensão para Adobe Premiere Pro (Windows), versão 1.1.7: Auto-Cut, Auto-Zoom, legendas offline, capítulos, nivelador de voz, Packs, colar imagem e Ease Studio." />
   <meta name="theme-color" content="#0b0b0f" />
+  <link rel="alternate" hreflang="pt-BR" href="https://gabrieltuliobr.github.io/portfolio/premiere-hub/" />
+  <link rel="alternate" hreflang="en" href="https://gabrieltuliobr.github.io/portfolio/premiere-hub/en/" />
+  <link rel="alternate" hreflang="x-default" href="https://gabrieltuliobr.github.io/portfolio/premiere-hub/en/" />
   <meta property="og:title" content="Premiere Hub — Automação e IA na Timeline do Premiere Pro" />
   <meta property="og:description" content="Auto-Cut, Auto-Zoom, legendas offline, capítulos, nivelador de voz, Packs, colar imagem e Ease Studio. Versão 1.1.7 para Windows." />
   <meta property="og:type" content="website" />
@@ -969,6 +972,7 @@
     }
 
     @media (max-width: 720px) {
+      .nav-hide-sm { display: none; }
       .split-2, .perks-strip { grid-template-columns: minmax(0, 1fr); }
       .tools-ledger-grid { grid-template-columns: minmax(0, 1fr); }
       .tool-row { border-right: 0 !important; border-bottom: 1px solid var(--paper-line) !important; }
@@ -999,10 +1003,13 @@
         <a href="#planos">Planos</a>
         <a class="nav-hide-sm" href="#faq">FAQ</a>
       </nav>
-      <a class="btn btn-yellow btn-sm" href="#download">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
-        <span>Baixar</span>
-      </a>
+      <div style="display: flex; gap: 8px;">
+        <a class="btn btn-sm" href="./en/" hreflang="en" lang="en" title="English version">EN</a>
+        <a class="btn btn-yellow btn-sm" href="#download">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+          <span>Baixar</span>
+        </a>
+      </div>
     </div>
   </header>
 
