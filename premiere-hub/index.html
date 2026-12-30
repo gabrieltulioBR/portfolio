@@ -4,16 +4,16 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Premiere Hub — Automação e IA na Timeline do Premiere Pro</title>
-  <meta name="description" content="Extensão CEP para Adobe Premiere Pro com Engine local, agente Muca no painel e MCP Server nativo (12 ferramentas): corte de silêncios, auto-zoom, legendas offline e nivelador LUFS." />
+  <meta name="description" content="Extensão para Adobe Premiere Pro (Windows), versão 1.1.7: Auto-Cut, Auto-Zoom, legendas offline, capítulos, nivelador de voz, Packs, colar imagem e Ease Studio." />
   <meta name="theme-color" content="#0b0b0f" />
   <meta property="og:title" content="Premiere Hub — Automação e IA na Timeline do Premiere Pro" />
-  <meta property="og:description" content="Corte de silêncios, Auto-Zoom, Legendas offline, Nivelador LUFS, agente Muca no painel e MCP Server nativo (12 tools) direto no Premiere Pro." />
+  <meta property="og:description" content="Auto-Cut, Auto-Zoom, legendas offline, capítulos, nivelador de voz, Packs, colar imagem e Ease Studio. Versão 1.1.7 para Windows." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://gabrieltuliobr.github.io/portfolio/premiere-hub/" />
   <meta property="og:image" content="https://gabrieltuliobr.github.io/portfolio/premiere-hub/media/premiere-hub-poster.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Premiere Hub — Automação e IA na Timeline do Premiere Pro" />
-  <meta name="twitter:description" content="Agente Muca no canto do Premiere Pro + MCP Server nativo com 12 ferramentas locais." />
+  <meta name="twitter:description" content="Corte de silêncios, Auto-Zoom e legendas offline no Premiere Pro. Versão 1.1.7." />
   <meta name="twitter:image" content="https://gabrieltuliobr.github.io/portfolio/premiere-hub/media/premiere-hub-poster.jpg" />
   <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -995,9 +995,7 @@
       </a>
       <nav class="nav-links" aria-label="Navegação principal">
         <a href="../">← Tuio.mp4</a>
-        <a class="nav-hide-sm" href="#muca-mcp">Muca &amp; MCP</a>
-        <a class="nav-hide-sm" href="#ferramentas">Ferramentas</a>
-        <a href="#planos">Planos</a>
+        <a href="#ferramentas">Ferramentas</a>
         <a class="nav-hide-sm" href="#faq">FAQ</a>
       </nav>
       <a class="btn btn-yellow btn-sm" href="#download">
@@ -1014,17 +1012,20 @@
         <div class="hero-copy">
           <h1>Automação e IA na timeline do Premiere Pro.</h1>
           <p class="hero-lead">
-            Extensão CEP com Engine local, agente Muca no canto do painel e MCP Server nativo para ligar Claude, GPT, Grok ou Ollama direto nas ferramentas do seu projeto.
+            Extensão CEP com Engine local. A versão 1.1.7 tem Auto-Cut, Auto-Zoom, legendas offline, capítulos, nivelador de voz, Packs, colar imagem e Ease Studio.
+          </p>
+          <p class="hero-lead">
+            A 2.0 está em desenvolvimento.
           </p>
           <div class="hero-actions">
             <a id="hero-download-btn" class="btn btn-yellow" href="https://github.com/gabrieltulioBR/premiere-hub/releases/latest" target="_blank" rel="noopener">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
               <span>Baixar Grátis</span>
             </a>
-            <a class="btn" href="#planos">Ver planos</a>
+            <a class="btn" href="#ferramentas">Ver ferramentas</a>
           </div>
           <div class="hero-meta" id="hero-meta">
-            <strong id="hero-version">v2.0</strong>
+            <strong id="hero-version">v1.1.7</strong>
             <span>Windows 10/11</span>
             <span>Premiere Pro CEP</span>
             <span>Engine 127.0.0.1</span>
@@ -1050,396 +1051,42 @@
       </div>
     </section>
 
-    <!-- MUCA + MCP SPLIT TÉCNICO + 12 FERRAMENTAS -->
-    <section class="section" id="muca-mcp">
-      <h2 class="section-title">Muca no painel e MCP Server em 1 clique</h2>
-      <p class="section-sub">
-        Execute comandos de edição em português no canto do Premiere ou conecte qualquer cliente MCP na Engine local sem subir mídia bruta para a nuvem.
-      </p>
-
+    <!-- FERRAMENTAS DA 1.1.7 -->
+    <section class="section" id="ferramentas">
+      <h2 class="section-title">O que vem na 1.1.7</h2>
+      <p class="section-sub">A mídia é processada no seu computador, pela Engine local.</p>
       <div class="split-2">
         <div class="sheet">
-          <div class="sheet-head">
-            <span class="sheet-title-wrap">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M9 10v.01"/><path d="M15 10v.01"/><path d="M9.5 14.5c1.4 1 3.6 1 5 0"/></svg>
-              <h3 class="sheet-title">Muca no canto do painel</h3>
-            </span>
-            <span class="inline-tag">Edição Premiere</span>
-          </div>
-          <p>
-            Focado 100% em edição: aciona apenas ferramentas fechadas da Engine e pede confirmação antes de alterar a sequência. Roda offline (0 tokens) ou com IA na nuvem/BYOK.
-          </p>
-          <ul class="cmd-list">
-            <li><span class="cmd-quote">"cortar silêncios"</span><span class="cmd-target">detect_silences_plan</span></li>
-            <li><span class="cmd-quote">"planejar auto-zoom"</span><span class="cmd-target">plan_autozoom</span></li>
-            <li><span class="cmd-quote">"gerar legendas"</span><span class="cmd-target">generate_captions</span></li>
-            <li><span class="cmd-quote">"nivelar áudio em -16 LUFS"</span><span class="cmd-target">level_sequence_audio</span></li>
-          </ul>
-          <div class="state-row" aria-label="Estados do widget Muca">
-            <span class="state-chip">Pronto</span>
-            <span class="state-chip">Executando</span>
-            <span class="state-chip">Concluído</span>
-            <span class="state-chip">Fallback Local</span>
-          </div>
-        </div>
-
-        <div class="sheet">
-          <div class="sheet-head">
-            <span class="sheet-title-wrap">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
-              <h3 class="sheet-title">MCP Server nativo (12 tools)</h3>
-            </span>
-            <span class="inline-tag inline-tag-yellow">Grátis sempre</span>
-          </div>
-          <p>
-            Use o botão <strong>Copiar config MCP</strong> dentro do plugin para conectar Claude Desktop, Claude Code, GPT, Grok ou Ollama. Escuta somente em <code>127.0.0.1</code> com Bearer token.
-          </p>
-          <div class="code-box">
-            <div class="code-head">
-              <span>claude_desktop_config.json</span>
-              <button type="button" class="copy-btn" onclick="copyText('mcp-snippet-code', this)">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-                <span>Copiar</span>
-              </button>
-            </div>
-            <pre class="code-pre" id="mcp-snippet-code">{
-  "mcpServers": {
-    "premiere-hub": {
-      "command": "npx",
-      "args": ["-y", "mcp-remote", "http://127.0.0.1:47821/mcp",
-        "--header", "Authorization:${AUTH_HEADER}"],
-      "env": { "AUTH_HEADER": "Bearer &lt;TOKEN_LOCAL&gt;" }
-    }
-  }
-}</pre>
-          </div>
-        </div>
-      </div>
-
-      <!-- 12 FERRAMENTAS REAIS (LISTA ESCANEÁVEL) -->
-      <div class="tools-ledger" id="ferramentas">
-        <div class="tools-ledger-head">
-          <span>12 ferramentas disponíveis na Engine e no MCP</span>
-          <span class="font-mono" style="font-size: 0.74rem; color: var(--text-soft);">http://127.0.0.1:47821/mcp</span>
-        </div>
-        <div class="tools-ledger-grid">
-          <div class="tool-row">
-            <div class="tool-row-top">
-              <span class="tool-name-wrap">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/><line x1="8.12" y1="8.12" x2="12" y2="12"/></svg>
-                <span class="tool-id">detect_silences_plan</span>
-              </span>
-              <span class="tool-tier">Base</span>
-            </div>
-            <p class="tool-desc">Corte de silêncios com waveform real, grade de frames e cópia segura.</p>
-          </div>
-          <div class="tool-row">
-            <div class="tool-row-top">
-              <span class="tool-name-wrap">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
-                <span class="tool-id">search_local_packs</span>
-              </span>
-              <span class="tool-tier">Base</span>
-            </div>
-            <p class="tool-desc">Busca rápida nas pastas locais indexadas de SFX, músicas e overlays.</p>
-          </div>
-          <div class="tool-row">
-            <div class="tool-row-top">
-              <span class="tool-name-wrap">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
-                <span class="tool-id">add_marker</span>
-              </span>
-              <span class="tool-tier">Base</span>
-            </div>
-            <p class="tool-desc">Adiciona marcador nomeado no playhead com confirmação no painel.</p>
-          </div>
-          <div class="tool-row">
-            <div class="tool-row-top">
-              <span class="tool-name-wrap">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10"/><path d="M7 12h6"/></svg>
-                <span class="tool-id">get_active_sequence</span>
-              </span>
-              <span class="tool-tier">Base</span>
-            </div>
-            <p class="tool-desc">Lê nome, resolução, FPS e orientação (16:9 / 9:16) da sequência ativa.</p>
-          </div>
-          <div class="tool-row">
-            <div class="tool-row-top">
-              <span class="tool-name-wrap">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
-                <span class="tool-id">get_sequence_video_layout</span>
-              </span>
-              <span class="tool-tier">Base</span>
-            </div>
-            <p class="tool-desc">Lista clipes de vídeo de uma trilha com início, fim e arquivo.</p>
-          </div>
-          <div class="tool-row">
-            <div class="tool-row-top">
-              <span class="tool-name-wrap">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
-                <span class="tool-id">plan_autozoom</span>
-              </span>
-              <span class="tool-tier">Starter</span>
-            </div>
-            <p class="tool-desc">Planeja zooms (Suave, Punch-In, Shorts) em cortes e pausas na Camada de Ajuste.</p>
-          </div>
-          <div class="tool-row">
-            <div class="tool-row-top">
-              <span class="tool-name-wrap">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M7 13h4"/><path d="M13 13h4"/><path d="M7 16h10"/></svg>
-                <span class="tool-id">generate_captions</span>
-              </span>
-              <span class="tool-tier">Starter</span>
-            </div>
-            <p class="tool-desc">Transcreve com Whisper offline para SRT nativo (C1) ou overlays (V2).</p>
-          </div>
-          <div class="tool-row">
-            <div class="tool-row-top">
-              <span class="tool-name-wrap">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/></svg>
-                <span class="tool-id">level_sequence_audio</span>
-              </span>
-              <span class="tool-tier">Starter</span>
-            </div>
-            <p class="tool-desc">Nivelador FFmpeg em 4 passadas (-16/-14 LUFS) com limiter -1 dBTP.</p>
-          </div>
-          <div class="tool-row">
-            <div class="tool-row-top">
-              <span class="tool-name-wrap">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
-                <span class="tool-id">detect_fillers</span>
-              </span>
-              <span class="tool-tier is-pro">Pro</span>
-            </div>
-            <p class="tool-desc">Detecta vícios PT-BR ("é...", "tipo", "né", "hã") e repetições para revisão.</p>
-          </div>
-          <div class="tool-row">
-            <div class="tool-row-top">
-              <span class="tool-name-wrap">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M10 4v16"/><path d="M16 4v16"/></svg>
-                <span class="tool-id">detect_scenes</span>
-              </span>
-              <span class="tool-tier is-pro">Pro</span>
-            </div>
-            <p class="tool-desc">Detecta mudanças de cena via FFmpeg com sensibilidade ajustável.</p>
-          </div>
-          <div class="tool-row">
-            <div class="tool-row-top">
-              <span class="tool-name-wrap">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
-                <span class="tool-id">generate_chapters</span>
-              </span>
-              <span class="tool-tier is-pro">Pro</span>
-            </div>
-            <p class="tool-desc">Gera timestamps de capítulos YouTube e marca automaticamente na timeline.</p>
-          </div>
-          <div class="tool-row">
-            <div class="tool-row-top">
-              <span class="tool-name-wrap">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
-                <span class="tool-id">build_youtube_meta</span>
-              </span>
-              <span class="tool-tier is-pro">Pro</span>
-            </div>
-            <p class="tool-desc">Monta título, descrição e tags offline a partir dos capítulos.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- PLANOS (#planos) + TABELA COMPARATIVA -->
-    <section class="section" id="planos">
-      <h2 class="section-title">Planos</h2>
-      <p class="section-sub">
-        MCP Server e chave própria (BYOK / Ollama) continuam liberados no plano Grátis. Os planos pagos incluem cota pronta do Muca sem configurar nenhuma API.
-      </p>
-
-      <div class="plans-grid">
-        <!-- GRÁTIS -->
-        <article class="plan-card">
-          <div>
-            <div class="plan-head">
-              <h3 class="plan-name">Grátis</h3>
-              <span class="inline-tag">Para sempre</span>
-            </div>
-            <div class="plan-price">
-              <span class="plan-amount">R$ 0</span>
-              <span class="plan-period">/ mês</span>
-            </div>
-          </div>
-          <p class="plan-desc">Trial de 7 dias para testar tudo na timeline + uso contínuo via MCP ou BYOK.</p>
-          <ul class="plan-features">
-            <li>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
-              <span>Trial de 7 dias: <strong>15 ações no Muca</strong> + missões bônus</span>
-            </li>
-            <li>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
-              <span><strong>MCP Server (12 tools)</strong> e chave própria / Ollama liberados</span>
-            </li>
-            <li>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
-              <span>Ferramentas base: Corte de silêncios, Packs e Marcadores</span>
-            </li>
-          </ul>
-          <a id="free-plan-download-btn" class="btn plan-cta" href="https://github.com/gabrieltulioBR/premiere-hub/releases/latest" target="_blank" rel="noopener">
-            Baixar Grátis
-          </a>
-        </article>
-
-        <!-- STARTER -->
-        <article class="plan-card">
-          <div>
-            <div class="plan-head">
-              <h3 class="plan-name">Starter</h3>
-              <span class="inline-tag">Uso semanal</span>
-            </div>
-            <div class="plan-price">
-              <span class="plan-amount">R$ 19,90</span>
-              <span class="plan-period">/ mês</span>
-            </div>
-          </div>
-          <p class="plan-desc">Cota mensal pronta no Muca + automação de zoom, legendas e voz.</p>
-          <ul class="plan-features">
-            <li>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
-              <span><strong>200 ações/mês no Muca</strong> sem configurar API externa</span>
-            </li>
-            <li>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
-              <span>Tudo do Grátis + Auto-Zoom, Legendas e Nivelador LUFS</span>
-            </li>
-            <li>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
-              <span>Indique e ganhe: <strong>+80 ações</strong> por amigo assinante</span>
-            </li>
-          </ul>
-          <button type="button" class="btn plan-cta" data-checkout-plan="starter">
-            Assinar Starter
-          </button>
-        </article>
-
-        <!-- PRO -->
-        <article class="plan-card plan-pro">
-          <div>
-            <div class="plan-head">
-              <h3 class="plan-name">Pro</h3>
-              <span class="inline-tag inline-tag-yellow">Completo</span>
-            </div>
-            <div class="plan-price">
-              <span class="plan-amount">R$ 59,90</span>
-              <span class="plan-period">/ mês</span>
-            </div>
-          </div>
-          <p class="plan-desc">Volume alto de edição com vícios PT-BR, detecção de cenas e pacote YouTube.</p>
-          <ul class="plan-features">
-            <li>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
-              <span><strong>800 ações/mês no Muca</strong> com prioridade no proxy</span>
-            </li>
-            <li>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
-              <span>Tudo do Starter + Vícios PT-BR, Cenas e Capítulos/YouTube</span>
-            </li>
-            <li>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
-              <span>Indique e ganhe: <strong>+100 ações</strong> por amigo assinante</span>
-            </li>
-          </ul>
-          <button type="button" class="btn btn-yellow plan-cta" data-checkout-plan="pro">
-            Assinar Pro
-          </button>
-        </article>
-      </div>
-
-      <!-- TABELA COMPARATIVA ENXUTA -->
-      <div class="table-wrap">
-        <table class="compare-table" aria-label="Comparação rápida entre planos">
-          <thead>
-            <tr>
-              <th>Recurso</th>
-              <th>Grátis</th>
-              <th>Starter</th>
-              <th class="col-pro">Pro</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>Ações no Muca (proxy pronto)</td>
-              <td>15 (trial 7d)</td>
-              <td>200 / mês</td>
-              <td class="cell-accent">800 / mês</td>
-            </tr>
-            <tr>
-              <td>MCP Server (12 tools) + BYOK / Ollama</td>
-              <td class="cell-yes">✓</td>
-              <td class="cell-yes">✓</td>
-              <td class="cell-accent">✓</td>
-            </tr>
-            <tr>
-              <td>Auto-Cut, Packs locais e Marcadores</td>
-              <td class="cell-yes">✓</td>
-              <td class="cell-yes">✓</td>
-              <td class="cell-accent">✓</td>
-            </tr>
-            <tr>
-              <td>Auto-Zoom, Legendas IA e Nivelador LUFS</td>
-              <td>Trial / BYOK</td>
-              <td class="cell-yes">✓</td>
-              <td class="cell-accent">✓</td>
-            </tr>
-            <tr>
-              <td>Vícios PT-BR, Cenas FFmpeg e Pack YouTube</td>
-              <td>Trial / BYOK</td>
-              <td class="cell-no">—</td>
-              <td class="cell-accent">✓</td>
-            </tr>
-            <tr>
-              <td>Bônus por indicação paga</td>
-              <td>+10 (missão)</td>
-              <td>+80 ações</td>
-              <td class="cell-accent">+100 ações</td>
-            </tr>
-            <tr>
-              <td>Computadores por License Key</td>
-              <td class="cell-no">—</td>
-              <td>1 PC</td>
-              <td class="cell-accent">1 PC</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-
-    <!-- MISSÕES + INDIQUE E GANHE -->
-    <section class="section" id="recompensas">
-      <div class="perks-strip">
-        <div class="sheet">
-          <div class="sheet-head">
-            <span class="sheet-title-wrap">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
-              <h3 class="sheet-title">Missões no trial grátis</h3>
-            </span>
-          </div>
-          <p>Complete até 3 ações rápidas no modal Conta &amp; Licença para somar +20 ações extras no seu período de teste.</p>
-          <div class="perk-metrics">
-            <span>+5 Verificar e-mail</span>
-            <span>+5 1ª ferramenta</span>
-            <span>+10 1ª indicação</span>
-          </div>
+          <h3 class="sheet-title">Auto-Cut</h3>
+          <p style="margin: 6px 0 0;">Detecta silêncios, mostra a waveform e você revisa os cortes antes de aplicar.</p>
         </div>
         <div class="sheet">
-          <div class="sheet-head">
-            <span class="sheet-title-wrap">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg>
-              <h3 class="sheet-title">Indique e ganhe</h3>
-            </span>
-          </div>
-          <p>Todo editor recebe um código único <code>PH-XXXXXX</code> no painel. Quando um amigo assina usando seu código, o bônus entra automaticamente na sua conta.</p>
-          <div class="perk-metrics">
-            <span>Starter: +80 ações</span>
-            <span>Pro: +100 ações</span>
-          </div>
+          <h3 class="sheet-title">Auto-Zoom</h3>
+          <p style="margin: 6px 0 0;">Prévia dos movimentos, ritmo e intensidade, na camada de ajuste ou no clipe.</p>
+        </div>
+        <div class="sheet">
+          <h3 class="sheet-title">Legendas offline</h3>
+          <p style="margin: 6px 0 0;">Transcreve com Whisper no seu PC. Trilha editável ou animação.</p>
+        </div>
+        <div class="sheet">
+          <h3 class="sheet-title">Capítulos</h3>
+          <p style="margin: 6px 0 0;">Gera capítulos, deixa ajustar títulos e horários e cria os marcadores.</p>
+        </div>
+        <div class="sheet">
+          <h3 class="sheet-title">Nivelador de voz</h3>
+          <p style="margin: 6px 0 0;">Quatro passadas no FFmpeg, com alvo em LUFS.</p>
+        </div>
+        <div class="sheet">
+          <h3 class="sheet-title">Packs</h3>
+          <p style="margin: 6px 0 0;">Suas pastas de SFX, músicas e vídeos dentro do painel.</p>
+        </div>
+        <div class="sheet">
+          <h3 class="sheet-title">Colar imagem</h3>
+          <p style="margin: 6px 0 0;">A imagem do Ctrl+C vira PNG e vai para a agulha.</p>
+        </div>
+        <div class="sheet">
+          <h3 class="sheet-title">Ease Studio</h3>
+          <p style="margin: 6px 0 0;">Curvas Bézier para keyframes, com presets.</p>
         </div>
       </div>
     </section>
@@ -1454,15 +1101,15 @@
       <div class="download-grid">
         <div class="sheet">
           <div class="sheet-head">
-            <h3 class="sheet-title" id="dl-title">Premiere Hub</h3>
-            <span class="inline-tag inline-tag-yellow" id="dl-badge">Versão oficial</span>
+            <h3 class="sheet-title" id="dl-title">Premiere Hub 1.1.7</h3>
+            <span class="inline-tag inline-tag-yellow" id="dl-badge">v1.1.7</span>
           </div>
           <p id="dl-subtitle">Pacote completo da extensão CEP + Engine local + instalador automatizado para Windows.</p>
           <div class="release-notes" id="dl-notes">Buscando notas da versão mais recente...</div>
           <div class="hero-actions" style="margin-bottom: 0;">
             <a id="dl-primary-btn" class="btn btn-yellow" href="https://github.com/gabrieltulioBR/premiere-hub/releases/latest" target="_blank" rel="noopener">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
-              <span>Baixar ZIP Oficial</span>
+              <span>Baixar ZIP Oficial (v1.1.7)</span>
             </a>
             <a class="btn" href="https://github.com/gabrieltulioBR/premiere-hub/releases" target="_blank" rel="noopener">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
@@ -1496,7 +1143,7 @@
         <div class="sheet step-box">
           <span class="step-num">02</span>
           <h3>Instale na pasta CEP</h3>
-          <p>Rode <code>INSTALL.ps1</code> (com backup automático) ou copie <code>PremiereHub</code> para:</p>
+          <p>Feche o Premiere e execute <code>instalar-tudo.bat</code>. Ele faz backup e instala em:</p>
           <div class="inline-copy-row">
             <span id="cep-path">%APPDATA%\Adobe\CEP\extensions\PremiereHub</span>
             <button type="button" class="copy-btn" onclick="copyText('cep-path', this)">Copiar</button>
@@ -1513,24 +1160,24 @@
     <!-- FAQ -->
     <section class="section" id="faq">
       <h2 class="section-title">Perguntas frequentes</h2>
-      <p class="section-sub">Respostas diretas sobre API, ativação, compatibilidade e período de teste.</p>
+      <p class="section-sub">Preço, requisitos e compatibilidade da versão 1.1.7.</p>
 
       <div class="faq-list">
         <details class="faq-item" open>
-          <summary>Preciso pagar API da OpenAI/Claude separada?</summary>
-          <p>Não nos planos Starter e Pro — as ações do Muca já vêm prontas. No Grátis, além do trial de 7 dias, você pode conectar seu próprio Claude, GPT, Grok ou Ollama via MCP ou BYOK sem custo no Premiere Hub.</p>
+          <summary>Quanto custa?</summary>
+          <p>A versão 1.1.7 é gratuita.</p>
         </details>
         <details class="faq-item">
-          <summary>Como ativo minha licença depois de comprar?</summary>
-          <p>Você recebe a License Key (<code>PH-XXXX-XXXX-XXXX</code>) por e-mail. Abra o botão de plano no topo do Premiere Hub, cole a chave em Conta &amp; Licença e clique em Ativar chave.</p>
+          <summary>O que preciso ter instalado?</summary>
+          <p>Windows 10/11, Premiere Pro e Node.js 22 ou mais novo. Para trabalhar com mídia, FFmpeg. Para legendas e capítulos, Whisper.cpp com um modelo GGML multilíngue. Essas ferramentas não vêm no ZIP.</p>
         </details>
         <details class="faq-item">
-          <summary>Funciona em qual versão do Premiere Pro?</summary>
-          <p>Windows 10/11 com Adobe Premiere Pro compatível com extensões CEP (2024, 2025 e superiores). O processamento de mídia roda localmente pela Engine em 127.0.0.1.</p>
+          <summary>Meus vídeos vão para a nuvem?</summary>
+          <p>Não. Vídeo e áudio são processados no seu computador. O painel usa a internet para verificar atualizações.</p>
         </details>
         <details class="faq-item">
-          <summary>Posso testar antes de pagar?</summary>
-          <p>Sim. A versão gratuita inclui trial de 7 dias com 15 ações no Muca (+20 via missões), além de MCP Server e ferramentas base liberados para sempre.</p>
+          <summary>Funciona em qual Premiere?</summary>
+          <p>O manifesto aceita o Premiere Pro 12 (CC 2018) em diante, mas nem todas as versões foram testadas. A homologação da timeline é parcial: teste as edições em uma cópia do projeto.</p>
         </details>
       </div>
     </section>
@@ -1546,7 +1193,7 @@
       </div>
       <div class="footer-links">
         <a href="../">← Tuio.mp4</a>
-        <a href="#planos">Planos</a>
+        <a href="#faq">FAQ</a>
         <a href="https://github.com/gabrieltulioBR/premiere-hub" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
           <span>GitHub</span>
@@ -1556,39 +1203,7 @@
     </div>
   </footer>
 
-  <!-- MODAL DE CHECKOUT -->
-  <div class="modal-scrim" id="checkoutModal" role="dialog" aria-modal="true" aria-labelledby="checkoutModalTitle">
-    <div class="modal-box">
-      <div class="modal-head">
-        <div>
-          <span class="inline-tag inline-tag-yellow" id="checkoutModalBadge">Assinatura</span>
-          <h3 class="modal-title" id="checkoutModalTitle">Checkout abrindo em breve</h3>
-        </div>
-        <button type="button" class="modal-close" id="checkoutModalClose" aria-label="Fechar">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
-        </button>
-      </div>
-      <p style="font-size: 0.88rem; color: var(--text-soft);">
-        Checkout abrindo em breve — fale em <strong id="checkoutEmailText" style="color: var(--text);">gabrieltulio3008@gmail.com</strong> ou baixe a versão grátis com 7 dias de trial agora.
-      </p>
-      <div class="modal-actions">
-        <button type="button" class="btn" id="checkoutCopyEmailBtn">
-          Copiar e-mail (gabrieltulio3008@gmail.com)
-        </button>
-        <a id="checkoutModalFreeBtn" class="btn btn-yellow" href="https://github.com/gabrieltulioBR/premiere-hub/releases/latest" target="_blank" rel="noopener">
-          Baixar Grátis (7 dias de trial)
-        </a>
-      </div>
-    </div>
-  </div>
-
   <script>
-    const CHECKOUT_CONFIG = {
-      starterUrl: "https://pay.kiwify.com.br/fkfnoFO",
-      proUrl: "https://pay.kiwify.com.br/zDHvQM3",
-      contactEmail: "gabrieltulio3008@gmail.com"
-    };
-
     function copyText(elementId, btn) {
       var el = document.getElementById(elementId);
       if (!el) return;
@@ -1614,55 +1229,6 @@
       try { document.execCommand("copy"); done(); } catch (e) {}
       document.body.removeChild(ta);
     }
-
-    (function initCheckoutButtons() {
-      var modal = document.getElementById("checkoutModal");
-      var closeBtn = document.getElementById("checkoutModalClose");
-      var badge = document.getElementById("checkoutModalBadge");
-      var title = document.getElementById("checkoutModalTitle");
-      var emailText = document.getElementById("checkoutEmailText");
-      var copyEmailBtn = document.getElementById("checkoutCopyEmailBtn");
-      var planLabels = {
-        starter: "Starter · R$ 19,90/mês",
-        pro: "Pro · R$ 59,90/mês"
-      };
-
-      if (emailText) emailText.textContent = CHECKOUT_CONFIG.contactEmail;
-      if (copyEmailBtn) {
-        copyEmailBtn.textContent = "Copiar e-mail (" + CHECKOUT_CONFIG.contactEmail + ")";
-        copyEmailBtn.addEventListener("click", function () {
-          copyRawText(CHECKOUT_CONFIG.contactEmail, copyEmailBtn);
-        });
-      }
-
-      function closeModal() {
-        if (modal) modal.classList.remove("open");
-      }
-
-      document.querySelectorAll("[data-checkout-plan]").forEach(function (btn) {
-        btn.addEventListener("click", function () {
-          var plan = btn.getAttribute("data-checkout-plan");
-          var targetUrl = plan === "pro" ? CHECKOUT_CONFIG.proUrl : CHECKOUT_CONFIG.starterUrl;
-          if (targetUrl && /^https?:\/\//i.test(targetUrl.trim())) {
-            window.open(targetUrl.trim(), "_blank", "noopener");
-            return;
-          }
-          if (badge) badge.textContent = planLabels[plan] || "Assinatura";
-          if (title) title.textContent = "Checkout abrindo em breve";
-          if (modal) modal.classList.add("open");
-        });
-      });
-
-      if (closeBtn) closeBtn.addEventListener("click", closeModal);
-      if (modal) {
-        modal.addEventListener("click", function (ev) {
-          if (ev.target === modal) closeModal();
-        });
-      }
-      document.addEventListener("keydown", function (ev) {
-        if (ev.key === "Escape") closeModal();
-      });
-    })();
 
     (async function loadLatestRelease() {
       var sources = [
@@ -1710,14 +1276,12 @@
       document.getElementById("hero-version").textContent = verLabel;
       document.getElementById("dl-badge").textContent = verLabel;
       document.getElementById("dl-title").textContent = "Premiere Hub " + verLabel;
-      document.getElementById("dl-notes").textContent = release.notes || "Melhorias de estabilidade, Muca, MCP e ferramentas locais.";
+      document.getElementById("dl-notes").textContent = release.notes || "Notas na página de Releases do GitHub.";
       document.getElementById("dl-sha").textContent = release.sha256 || "Ver SHA256SUMS.txt no GitHub Releases";
       document.getElementById("dl-source").textContent = "Fonte: " + usedSource;
 
       var heroBtn = document.getElementById("hero-download-btn");
       var dlBtn = document.getElementById("dl-primary-btn");
-      var freeBtn = document.getElementById("free-plan-download-btn");
-      var modalFreeBtn = document.getElementById("checkoutModalFreeBtn");
       if (heroBtn) {
         heroBtn.href = release.zipUrl;
         var heroSpan = heroBtn.querySelector("span");
@@ -1728,8 +1292,6 @@
         var dlSpan = dlBtn.querySelector("span");
         if (dlSpan) dlSpan.textContent = "Baixar ZIP Oficial (" + verLabel + ")";
       }
-      if (freeBtn) freeBtn.href = release.zipUrl;
-      if (modalFreeBtn) modalFreeBtn.href = release.zipUrl;
     })();
   </script>
 </body>
