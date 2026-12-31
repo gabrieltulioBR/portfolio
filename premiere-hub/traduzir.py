@@ -106,12 +106,13 @@ HOME = [
     ('Computadores por License Key', 'Computers per License Key'),
     # Missões
     ('Missões no trial grátis', 'Free trial missions'),
-    ('Complete até 3 ações rápidas no modal Conta &amp; Licença para somar +20 ações extras no seu período de teste.', 'Complete up to 3 quick tasks in the Account &amp; License window (Conta &amp; Licença) to add 20 extra actions to your trial.'),
-    ('+5 Verificar e-mail', '+5 Verify email'),
-    ('+5 1ª ferramenta', '+5 First tool'),
+    ('No período de teste, as missões contam sozinhas quando você usa a ferramenta e somam até +25 ações no Muca.', 'During the trial, missions count by themselves when you use each tool, adding up to 25 Muca actions.'),
+    ('+5 1º Auto-Cut', '+5 First Auto-Cut'),
+    ('+5 1ª legenda', '+5 First captions'),
+    ('+5 1º pedido ao Muca', '+5 First Muca request'),
     ('+10 1ª indicação', '+10 First referral'),
     ('>Indique e ganhe</h3>', '>Refer and earn</h3>'),
-    ('Todo editor recebe um código único <code>PH-XXXXXX</code> no painel. Quando um amigo assina usando seu código, o bônus entra automaticamente na sua conta.', 'Every editor gets a unique <code>PH-XXXXXX</code> code in the panel. When a friend subscribes with your code, the bonus is added to your account automatically.'),
+    ('Todo editor recebe um código único <code>PH-XXXXXX</code> no painel. Envie o seu link de indicação: quando um amigo assina por ele, o bônus entra automaticamente na sua conta.', 'Every editor gets a unique <code>PH-XXXXXX</code> code in the panel. Share your referral link: when a friend subscribes through it, the bonus is added to your account automatically.'),
     ('Starter: +80 ações', 'Starter: +80 actions'),
     ('Pro: +100 ações', 'Pro: +100 actions'),
     # Download

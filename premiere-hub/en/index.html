@@ -1309,10 +1309,11 @@
               <h3 class="sheet-title">Free trial missions</h3>
             </span>
           </div>
-          <p>Complete up to 3 quick tasks in the Account &amp; License window (Conta &amp; Licença) to add 20 extra actions to your trial.</p>
+          <p>During the trial, missions count by themselves when you use each tool, adding up to 25 Muca actions.</p>
           <div class="perk-metrics">
-            <span>+5 Verify email</span>
-            <span>+5 First tool</span>
+            <span>+5 First Auto-Cut</span>
+            <span>+5 First captions</span>
+            <span>+5 First Muca request</span>
             <span>+10 First referral</span>
           </div>
         </div>
@@ -1323,7 +1324,7 @@
               <h3 class="sheet-title">Refer and earn</h3>
             </span>
           </div>
-          <p>Every editor gets a unique <code>PH-XXXXXX</code> code in the panel. When a friend subscribes with your code, the bonus is added to your account automatically.</p>
+          <p>Every editor gets a unique <code>PH-XXXXXX</code> code in the panel. Share your referral link: when a friend subscribes through it, the bonus is added to your account automatically.</p>
           <div class="perk-metrics">
             <span>Starter: +80 actions</span>
             <span>Pro: +100 actions</span>
@@ -1568,6 +1569,14 @@
         var dlSpan = dlBtn.querySelector("span");
         if (dlSpan) dlSpan.textContent = "Download Official ZIP (" + verLabel + ")";
       }
+    })();
+  </script>
+  <script>
+    // Link de indicação (?ref=PH-XXXXXX): leva o código até o checkout da Kiwify.
+    (function () {
+      var ref = (new URLSearchParams(location.search).get('ref') || '').toUpperCase();
+      if (!/^PH-[A-Z0-9]{6}$/.test(ref)) return;
+      document.querySelectorAll('a[href^="https://pay.kiwify.com.br/"]').forEach(function (a) { a.href += '?sck=' + ref; });
     })();
   </script>
 </body>

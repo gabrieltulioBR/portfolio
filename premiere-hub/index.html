@@ -1309,10 +1309,11 @@
               <h3 class="sheet-title">Missões no trial grátis</h3>
             </span>
           </div>
-          <p>Complete até 3 ações rápidas no modal Conta &amp; Licença para somar +20 ações extras no seu período de teste.</p>
+          <p>No período de teste, as missões contam sozinhas quando você usa a ferramenta e somam até +25 ações no Muca.</p>
           <div class="perk-metrics">
-            <span>+5 Verificar e-mail</span>
-            <span>+5 1ª ferramenta</span>
+            <span>+5 1º Auto-Cut</span>
+            <span>+5 1ª legenda</span>
+            <span>+5 1º pedido ao Muca</span>
             <span>+10 1ª indicação</span>
           </div>
         </div>
@@ -1323,7 +1324,7 @@
               <h3 class="sheet-title">Indique e ganhe</h3>
             </span>
           </div>
-          <p>Todo editor recebe um código único <code>PH-XXXXXX</code> no painel. Quando um amigo assina usando seu código, o bônus entra automaticamente na sua conta.</p>
+          <p>Todo editor recebe um código único <code>PH-XXXXXX</code> no painel. Envie o seu link de indicação: quando um amigo assina por ele, o bônus entra automaticamente na sua conta.</p>
           <div class="perk-metrics">
             <span>Starter: +80 ações</span>
             <span>Pro: +100 ações</span>
@@ -1568,6 +1569,14 @@
         var dlSpan = dlBtn.querySelector("span");
         if (dlSpan) dlSpan.textContent = "Baixar ZIP Oficial (" + verLabel + ")";
       }
+    })();
+  </script>
+  <script>
+    // Link de indicação (?ref=PH-XXXXXX): leva o código até o checkout da Kiwify.
+    (function () {
+      var ref = (new URLSearchParams(location.search).get('ref') || '').toUpperCase();
+      if (!/^PH-[A-Z0-9]{6}$/.test(ref)) return;
+      document.querySelectorAll('a[href^="https://pay.kiwify.com.br/"]').forEach(function (a) { a.href += '?sck=' + ref; });
     })();
   </script>
 </body>
