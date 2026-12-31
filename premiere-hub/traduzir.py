@@ -61,6 +61,7 @@ HOME = [
     ('O que está descrito nos planos pagos ainda não existe no download atual (1.1.7). A 2.0 está em desenvolvimento, com entrega prevista até 28 de fevereiro de 2027. Se atrasar, você pode cancelar e pedir seu dinheiro de volta. A assinatura é mensal e a cobrança começa na compra, antes da entrega. Você pode desistir em até 7 dias e receber o valor de volta:', 'What the paid plans describe is not in the current download (1.1.7) yet. Version 2.0 is in development and is expected by February 28, 2027. If it is late, you can cancel and ask for your money back. The subscription is monthly, and billing starts when you buy, before delivery. You can change your mind within 7 days and get a refund:'),
     ('pedir reembolso na Kiwify', 'request a refund on Kiwify'),
     ('Cupom vale só na primeira cobrança.', 'Coupons apply to the first charge only.'),
+    ('A 2.0 vai exigir Windows 10 ou 11 e Premiere Pro 15.4 (2021) ou mais novo.', '2.0 will require Windows 10 or 11 and Premiere Pro 15.4 (2021) or newer.'),
     ('Quem vende:', 'Seller:'),
     ('pessoa física. Loja virtual, sem atendimento presencial. Contato:', 'an individual based in Brazil. Online store, with no in-person service. Contact:'),
     ('Endereço: Rua', 'Address: Rua'),
