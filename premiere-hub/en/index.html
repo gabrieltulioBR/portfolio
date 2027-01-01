@@ -781,6 +781,19 @@
       border: 1px solid var(--paper-line);
     }
 
+    /* Prints que entram com a rolagem */
+    .show-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: center; margin-top: 64px; }
+    .show-row:nth-child(even) .show-img { order: 2; }
+    .show-row h3 { font-size: 1.6rem; margin: 0 0 10px; }
+    .show-row p { margin: 0; color: var(--text-soft); max-width: 46ch; }
+    .show-img { display: block; width: 100%; max-width: 400px; height: auto; margin: 0 auto; border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 12px; }
+    @media (max-width: 760px) { .show-row { grid-template-columns: minmax(0, 1fr); gap: 20px; } .show-row:nth-child(even) .show-img { order: 0; } }
+    @media (prefers-reduced-motion: no-preference) {
+      .show-wait > * { opacity: 0; transform: translateY(70px); }
+      .show-row > * { transition: opacity 0.7s ease-out, transform 0.7s cubic-bezier(0.16, 1, 0.3, 1); }
+      .show-row > :last-child { transition-delay: 0.12s; }
+    }
+
     /* Download & Instalação */
     .download-grid {
       display: grid;
@@ -1083,6 +1096,62 @@
       </div>
     </section>
 
+    <section class="section" id="demonstracao">
+      <h2 class="section-title">See the Hub at work</h2>
+      <p class="section-sub">Screenshots of the panel in use, with a real 10-minute recording. The panel is in Portuguese.</p>
+      <div>
+        <div class="show-row">
+          <img class="show-img" src="../media/prints/muca.webp" width="880" height="1280" loading="lazy" alt="Panel screenshot: Muca" />
+          <div>
+            <h3>Muca</h3>
+            <p>Ask in your own words. Muca analyzes the sequence, tells you what it will do and only touches the timeline after you confirm.</p>
+          </div>
+        </div>
+        <div class="show-row">
+          <img class="show-img" src="../media/prints/avatar.webp" width="880" height="1280" loading="lazy" alt="Panel screenshot: Make Muca yours" />
+          <div>
+            <h3>Make Muca yours</h3>
+            <p>Pick the body, eyes, color and accessory, from glasses to a crown. It is saved on your PC.</p>
+          </div>
+        </div>
+        <div class="show-row">
+          <img class="show-img" src="../media/prints/autocut.webp" width="880" height="1280" loading="lazy" alt="Panel screenshot: Auto-Cut" />
+          <div>
+            <h3>Auto-Cut</h3>
+            <p>Finds the pauses from your voice track and adapts to microphone noise. In this test it made 115 cuts and removed 4 min 29 s. You review each one before applying.</p>
+          </div>
+        </div>
+        <div class="show-row">
+          <img class="show-img" src="../media/prints/autozoom.webp" width="880" height="1280" loading="lazy" alt="Panel screenshot: Auto-Zoom" />
+          <div>
+            <h3>Auto-Zoom</h3>
+            <p>Plans the zooms on your cuts and shows them all on a timeline. Drop the ones you do not want, pick the pace and apply.</p>
+          </div>
+        </div>
+        <div class="show-row">
+          <img class="show-img" src="../media/prints/legendas.webp" width="880" height="1280" loading="lazy" alt="Panel screenshot: Captions" />
+          <div>
+            <h3>Captions</h3>
+            <p>Transcribes on your PC and delivers editable or animated captions, with 7 ready-made styles.</p>
+          </div>
+        </div>
+        <div class="show-row">
+          <img class="show-img" src="../media/prints/nivelador.webp" width="880" height="1280" loading="lazy" alt="Panel screenshot: Voice leveler" />
+          <div>
+            <h3>Voice leveler</h3>
+            <p>Brings your voice to the right loudness for YouTube. Listen first, then choose: use the treated voice or go back to the original.</p>
+          </div>
+        </div>
+        <div class="show-row">
+          <img class="show-img" src="../media/prints/curvas.webp" width="880" height="1280" loading="lazy" alt="Panel screenshot: Ease Studio" />
+          <div>
+            <h3>Ease Studio</h3>
+            <p>Make moves smoother or snappier by adjusting the curve, or use a preset.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- FERRAMENTAS DA 2.0 -->
     <section class="section" id="ferramentas">
       <h2 class="section-title">What's in 2.0</h2>
@@ -1158,7 +1227,7 @@
             </li>
             <li>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
-              <span><strong>MCP Server (13 tools)</strong> and your own key / Ollama with the base tools</span>
+              <span><strong>MCP Server (14 tools)</strong> and your own key / Ollama with the base tools</span>
             </li>
             <li>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
@@ -1254,7 +1323,7 @@
               <td class="cell-accent">800 / month</td>
             </tr>
             <tr>
-              <td>MCP Server (13 tools) + BYOK / Ollama, with your plan's tools</td>
+              <td>MCP Server (14 tools) + BYOK / Ollama, with your plan's tools</td>
               <td class="cell-yes">✓</td>
               <td class="cell-yes">✓</td>
               <td class="cell-accent">✓</td>
@@ -1470,6 +1539,17 @@
       if (!/^PH-[A-Z0-9]{6}$/.test(ref)) return;
       document.querySelectorAll('a[href^="https://pay.kiwify.com.br/"]').forEach(function (a) { a.href += '?sck=' + ref; });
     })();
+  </script>
+  <script>
+    // Só esconde o que ainda está abaixo da tela: sem JavaScript, tudo aparece.
+    if ("IntersectionObserver" in window) {
+      var showObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.remove("show-wait"); showObserver.unobserve(e.target); } });
+      }, { threshold: 0.2 });
+      document.querySelectorAll(".show-row").forEach(function (row) {
+        if (row.getBoundingClientRect().top > innerHeight) { row.classList.add("show-wait"); showObserver.observe(row); }
+      });
+    }
   </script>
 </body>
 </html>
